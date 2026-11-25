@@ -50,16 +50,18 @@
       <div class="works">
 
         <article class="work">
-          <p class="when">2026.09 ~ 현재</p>
+          <div class="side">
+            <p class="when">2026.09 ~ 현재</p>
+            <dl class="figures">
+              <div><dt>시험셋 99문항 hit@1</dt><dd>56개 → 82개</dd></div>
+              <div><dt>검색 결과 수신 평균, 현행 시스템 대비</dt><dd>13.6초 → 5.2초</dd></div>
+              <div><dt>키워드 검색 도구, MView 조회로 전환</dt><dd>3.3초 → 0.7초</dd></div>
+            </dl>
+          </div>
           <div class="head">
             <h3>원윈도우 AI 검색 시스템 고도화</h3>
             <p class="summary">탭을 먼저 골라야 하고 후속 질문을 처리하지 못하던 공공데이터 검색과 챗봇을 재구축</p>
           </div>
-          <dl class="figures">
-            <div><dt>시험셋 99문항 hit@1</dt><dd>56개 → 82개</dd></div>
-            <div><dt>검색 결과 수신 평균, 현행 시스템 대비</dt><dd>13.6초 → 5.2초</dd></div>
-            <div><dt>키워드 검색 도구, MView 조회로 전환</dt><dd>3.3초 → 0.7초</dd></div>
-          </dl>
           <div class="body">
             <ul class="points">
               <li>키워드 검색과 벡터 검색을 RRF로 결합하고 LLM으로 재순위</li>
@@ -73,16 +75,18 @@
         </article>
 
         <article class="work">
-          <p class="when">2026.05 ~ 현재</p>
+          <div class="side">
+            <p class="when">2026.05 ~ 현재</p>
+            <dl class="figures">
+              <div><dt>영어 문서 요약 질문의 번역된 인용</dt><dd>24.4% → 0%</dd></div>
+              <div><dt>같은 질문에서 원문과 일치하는 인용</dt><dd>64.4% → 88.9%</dd></div>
+              <div><dt>임베딩 초당 처리 청크, 배치 처리로 전환</dt><dd>10.8개 → 37개</dd></div>
+            </dl>
+          </div>
           <div class="head">
             <h3>AI 협업 문서 플랫폼</h3>
             <p class="summary">외부 SaaS를 쓸 수 없는 사내 자료를 대상으로 공동 편집, RAG 기반 답변, 회의록 요약을 제공하는 플랫폼을 전담 개발</p>
           </div>
-          <dl class="figures">
-            <div><dt>영어 문서 요약 질문의 번역된 인용</dt><dd>24.4% → 0%</dd></div>
-            <div><dt>같은 질문에서 원문과 일치하는 인용</dt><dd>64.4% → 88.9%</dd></div>
-            <div><dt>임베딩 초당 처리 청크, 배치 처리로 전환</dt><dd>10.8개 → 37개</dd></div>
-          </dl>
           <div class="body">
             <ul class="points">
               <li>NPU 벤더가 지원하지 않는 EXAONE 4.5 33B를 모델 모듈을 직접 작성해 포팅</li>
@@ -95,14 +99,16 @@
         </article>
 
         <article class="work">
-          <p class="when">2025.10 ~ 2026.01</p>
+          <div class="side">
+            <p class="when">2025.10 ~ 2026.01</p>
+            <dl class="figures">
+              <div><dt>문화비 소득공제 사이트에서 운영 중</dt><dd>대국민 서비스</dd></div>
+            </dl>
+          </div>
           <div class="head">
             <h3>문화비 소득공제 검색 챗봇</h3>
             <p class="summary">GPU가 없고 외부 LLM API를 쓸 수 없는 서버에서 LLM 없이 동작하는 챗봇 백엔드를 단독 개발</p>
           </div>
-          <dl class="figures">
-            <div><dt>문화비 소득공제 사이트에서 운영 중</dt><dd>대국민 서비스</dd></div>
-          </dl>
           <div class="body">
             <ul class="points">
               <li>Elasticsearch에서 키워드 검색과 bge-m3 벡터 검색을 RRF로 결합하고 답변 템플릿으로 응답 생성</li>
@@ -114,15 +120,17 @@
         </article>
 
         <article class="work">
-          <p class="when">2025.07 ~ 2025.12</p>
+          <div class="side">
+            <p class="when">2025.07 ~ 2025.12</p>
+            <dl class="figures">
+              <div><dt>적재 시간, insert를 COPY로 전환</dt><dd>30분 → 10분</dd></div>
+              <div><dt>사업 종료 뒤 비정상 판정된 오픈API 정상화</dt><dd>7건 전건</dd></div>
+            </dl>
+          </div>
           <div class="head">
             <h3>아동, 청소년, 청년 조사 데이터 개방체계 구축</h3>
             <p class="summary">조사 6종의 원시 데이터를 원천 DB와 개방 DB에 적재하는 ETL을 단독 개발</p>
           </div>
-          <dl class="figures">
-            <div><dt>적재 시간, insert를 COPY로 전환</dt><dd>30분 → 10분</dd></div>
-            <div><dt>사업 종료 뒤 비정상 판정된 오픈API 정상화</dt><dd>7건 전건</dd></div>
-          </dl>
           <div class="body">
             <ul class="points">
               <li>공공데이터포털 API 전환 점검에서 비정상 판정된 원인을 구간별 호출로 좁혀 웹방화벽의 헤더 차단임을 당일 확인</li>
