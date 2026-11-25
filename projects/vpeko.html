@@ -5,9 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="한국어 대화로 영상 생성 프롬프트를 완성하는 챗봇의 합성 데이터 구축과 LoRA 학습">
 <title>VPE-Ko 한국어 영상 프롬프트 챗봇 | 임영기</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<script>
+  // 첫 화면 전에 저장된 테마와 시안 강조색을 적용해 깜빡임을 막는다. 기본은 밝은 배경
+  (function () { var r = document.documentElement, t = null, p = null
+    try { t = localStorage.getItem('pf.theme'); p = localStorage.getItem('pf.palette') } catch (e) {}
+    r.dataset.theme = t || 'light'
+    if (p) r.dataset.palette = p })()
+</script>
+<link rel="stylesheet" href="../fonts/fonts.css">
 <link rel="stylesheet" href="../css/base.css">
 <link rel="stylesheet" href="../css/detail.css">
 </head>
@@ -21,7 +26,6 @@
 
 <div class="wrap">
   <header>
-    <div class="stages"><span class="on">데이터</span><span class="on">학습</span><span>서빙</span><span class="on">평가</span></div>
     <h1>VPE-Ko 한국어 영상 프롬프트 챗봇</h1>
     <p class="lead">한국어 대화로 영상 생성용 영어 프롬프트를 완성해 주는 멀티턴 챗봇입니다.</p>
     <dl class="facts">
@@ -70,20 +74,20 @@
       <p>CogVideoX의 공식 예제 프롬프트를 분석하여 영상 품질을 좌우하는 핵심 요소로 주요 객체, 카메라 구도, 카메라 종류, 영상 속도, 조명 다섯 가지를 정하고, 챗봇이 이 요소를 한국어 대화로 하나씩 모으게 했습니다. 다 모이면 영어 프롬프트, 부정 프롬프트, 한국어 번역, 개선 제안 네 가지를 내놓고, 사용자의 구어체 피드백을 받아 다시 고칩니다.</p>
       <figure>
       <svg viewBox="0 0 760 250" role="img" aria-label="대화 흐름: 주제 입력, 핵심 요소 질문, 충분히 모였는지 판단, 프롬프트 네 종류 출력, 개선 피드백 반복, 영상 생성">
-        <defs><marker id="a3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#161616"/></marker></defs>
+        <defs><marker id="a3" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="var(--text)"/></marker></defs>
         <g font-size="13" text-anchor="middle">
-          <rect x="10" y="70" width="100" height="76" rx="10" fill="#ffffff" stroke="#161616"/><text x="60" y="104" font-weight="700" fill="#161616">주제 입력</text><text x="60" y="123" font-size="11.5" fill="#444444">한국어</text>
-          <rect x="140" y="70" width="140" height="76" rx="10" fill="#e3d9fb" stroke="#6a3fbf"/><text x="210" y="96" font-weight="700" fill="#161616">핵심 요소 질문</text><text x="210" y="115" font-size="11" fill="#444444">객체, 구도, 카메라,</text><text x="210" y="130" font-size="11" fill="#444444">속도, 조명</text>
-          <path d="M360 80 L410 108 L360 136 L310 108 Z" fill="#ffffff" stroke="#161616"/><text x="360" y="112" font-size="12" font-weight="700" fill="#161616">충분?</text>
-          <rect x="440" y="70" width="150" height="76" rx="10" fill="#ffffff" stroke="#161616"/><text x="515" y="96" font-weight="700" fill="#161616">프롬프트 4종</text><text x="515" y="115" font-size="11" fill="#444444">영어, 부정, 번역,</text><text x="515" y="130" font-size="11" fill="#444444">개선 제안</text>
-          <rect x="620" y="70" width="130" height="76" rx="10" fill="#ffffff" stroke="#6a3fbf"/><text x="685" y="104" font-weight="700" fill="#6a3fbf">영상 생성</text><text x="685" y="123" font-size="11.5" fill="#444444">CogVideoX</text>
+          <rect x="10" y="70" width="100" height="76" rx="10" fill="var(--surface)" stroke="var(--text)"/><text x="60" y="104" font-weight="700" fill="var(--text)">주제 입력</text><text x="60" y="123" font-size="11.5" fill="var(--muted)">한국어</text>
+          <rect x="140" y="70" width="140" height="76" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="210" y="96" font-weight="700" fill="var(--text)">핵심 요소 질문</text><text x="210" y="115" font-size="11" fill="var(--muted)">객체, 구도, 카메라,</text><text x="210" y="130" font-size="11" fill="var(--muted)">속도, 조명</text>
+          <path d="M360 80 L410 108 L360 136 L310 108 Z" fill="var(--surface)" stroke="var(--text)"/><text x="360" y="112" font-size="12" font-weight="700" fill="var(--text)">충분?</text>
+          <rect x="440" y="70" width="150" height="76" rx="10" fill="var(--surface)" stroke="var(--text)"/><text x="515" y="96" font-weight="700" fill="var(--text)">프롬프트 4종</text><text x="515" y="115" font-size="11" fill="var(--muted)">영어, 부정, 번역,</text><text x="515" y="130" font-size="11" fill="var(--muted)">개선 제안</text>
+          <rect x="620" y="70" width="130" height="76" rx="10" fill="var(--surface)" stroke="var(--accent)"/><text x="685" y="104" font-weight="700" fill="var(--accent)">영상 생성</text><text x="685" y="123" font-size="11.5" fill="var(--muted)">CogVideoX</text>
         </g>
-        <g stroke="#161616" stroke-width="1.5" fill="none" marker-end="url(#a3)">
+        <g stroke="var(--text)" stroke-width="1.5" fill="none" marker-end="url(#a3)">
           <path d="M110 108 H136"/><path d="M280 108 H306"/><path d="M410 108 H436"/><path d="M590 108 H616"/>
           <path d="M360 136 V190 H210 V150"/>
           <path d="M550 146 V200 H480 V150"/>
         </g>
-        <g font-size="11.5" fill="#666666" text-anchor="middle">
+        <g font-size="11.5" fill="var(--muted)" text-anchor="middle">
           <text x="285" y="206">부족하면 다시 질문</text>
           <text x="515" y="220">사용자 구어체 피드백으로 개선</text>
           <text x="423" y="100">예</text>
@@ -102,20 +106,20 @@
       <p>대화 5,127건을 만들고, 대화를 턴 단위의 질문과 답변으로 나눠 <mark>학습 쌍 24,769건</mark>을 구성했습니다.</p>
       <figure>
       <svg viewBox="0 0 760 220" role="img" aria-label="합성 데이터 생성 구조: 질문자 GPT와 답변자 GPT의 대화, 대화 5천여 건, 학습 쌍 24,769건, Qwen2 LoRA">
-        <defs><marker id="a4" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#161616"/></marker></defs>
+        <defs><marker id="a4" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="var(--text)"/></marker></defs>
         <g font-size="13" text-anchor="middle">
-          <rect x="10" y="20" width="160" height="60" rx="10" fill="#ffffff" stroke="#161616"/><text x="90" y="45" font-weight="700" fill="#161616">질문자 GPT</text><text x="90" y="64" font-size="11.5" fill="#444444">챗봇 역할, 요소 수집</text>
-          <rect x="10" y="130" width="160" height="60" rx="10" fill="#ffffff" stroke="#161616"/><text x="90" y="155" font-weight="700" fill="#161616">답변자 GPT</text><text x="90" y="174" font-size="11.5" fill="#444444">사용자 역할, 약 30종 말투</text>
-          <rect x="240" y="75" width="140" height="60" rx="10" fill="#ffffff" stroke="#161616"/><text x="310" y="100" font-weight="700" fill="#161616">대화 5천여 건</text><text x="310" y="119" font-size="11.5" fill="#444444">주제 자동 생성</text>
-          <rect x="420" y="75" width="140" height="60" rx="10" fill="#e3d9fb" stroke="#6a3fbf"/><text x="490" y="100" font-weight="700" fill="#161616">학습 쌍</text><text x="490" y="119" font-weight="700" fill="#6a3fbf">24,769건</text>
-          <rect x="600" y="75" width="150" height="60" rx="10" fill="#ffffff" stroke="#6a3fbf"/><text x="675" y="100" font-weight="700" fill="#161616">LoRA SFT</text><text x="675" y="119" font-size="11.5" fill="#444444">Qwen2</text>
+          <rect x="10" y="20" width="160" height="60" rx="10" fill="var(--surface)" stroke="var(--text)"/><text x="90" y="45" font-weight="700" fill="var(--text)">질문자 GPT</text><text x="90" y="64" font-size="11.5" fill="var(--muted)">챗봇 역할, 요소 수집</text>
+          <rect x="10" y="130" width="160" height="60" rx="10" fill="var(--surface)" stroke="var(--text)"/><text x="90" y="155" font-weight="700" fill="var(--text)">답변자 GPT</text><text x="90" y="174" font-size="11.5" fill="var(--muted)">사용자 역할, 약 30종 말투</text>
+          <rect x="240" y="75" width="140" height="60" rx="10" fill="var(--surface)" stroke="var(--text)"/><text x="310" y="100" font-weight="700" fill="var(--text)">대화 5천여 건</text><text x="310" y="119" font-size="11.5" fill="var(--muted)">주제 자동 생성</text>
+          <rect x="420" y="75" width="140" height="60" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="490" y="100" font-weight="700" fill="var(--text)">학습 쌍</text><text x="490" y="119" font-weight="700" fill="var(--accent)">24,769건</text>
+          <rect x="600" y="75" width="150" height="60" rx="10" fill="var(--surface)" stroke="var(--accent)"/><text x="675" y="100" font-weight="700" fill="var(--text)">LoRA SFT</text><text x="675" y="119" font-size="11.5" fill="var(--muted)">Qwen2</text>
         </g>
-        <g stroke="#161616" stroke-width="1.5" fill="none" marker-end="url(#a4)">
+        <g stroke="var(--text)" stroke-width="1.5" fill="none" marker-end="url(#a4)">
           <path d="M70 80 V126"/><path d="M110 130 V84"/>
           <path d="M170 50 L236 95"/><path d="M170 160 L236 115"/>
           <path d="M380 105 H416"/><path d="M560 105 H596"/>
         </g>
-        <text x="150" y="110" font-size="11" fill="#666666" text-anchor="middle">주고받기</text>
+        <text x="150" y="110" font-size="11" fill="var(--muted)" text-anchor="middle">주고받기</text>
       </svg>
     </figure>
     </div>
@@ -172,5 +176,7 @@
 
 <footer><a href="../index.html#projects">← 포트폴리오로 돌아가기</a></footer>
 <script src="../js/detail.js"></script>
+<script src="../js/main.js" defer></script>
+<script src="../js/palette-switch.js" defer></script>
 </body>
 </html>

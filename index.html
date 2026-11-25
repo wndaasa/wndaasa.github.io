@@ -3,215 +3,245 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="임영기 포트폴리오: LLM 학습, NPU 환경의 서빙 및 평가">
+<meta name="description" content="임영기 포트폴리오: LLM 검색, MCP 서버, 온프레미스 모델 서빙">
 <title>임영기 포트폴리오</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<script>
+  // 첫 화면 전에 저장된 테마와 시안 강조색을 적용해 깜빡임을 막는다. 기본은 밝은 배경
+  (function () { var r = document.documentElement, t = null, p = null
+    try { t = localStorage.getItem('pf.theme'); p = localStorage.getItem('pf.palette') } catch (e) {}
+    r.dataset.theme = t || 'light'
+    if (p) r.dataset.palette = p })()
+</script>
+<link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/main.css">
 </head>
 <body>
 
-<nav class="nav">
-  <div class="wrap">
-    <b>임영기</b>
+<header class="wrap">
+  <nav class="nav" aria-label="주요 메뉴">
+    <a class="name" href="./">임영기</a>
     <ul>
-      <li><a href="#about">About</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#papers">Papers</a></li>
-      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">프로젝트</a></li>
+      <li><a href="#more">그 외</a></li>
+      <li><a href="#papers">논문</a></li>
+      <li><a href="#about">정보</a></li>
     </ul>
-  </div>
-</nav>
-
-<header class="hero">
-  <div class="wrap">
-    <p class="eyebrow">AI ENGINEER PORTFOLIO</p>
-    <h1>임영기</h1>
-    <hr>
-    <p class="sub">LLM 검색과 에이전트를 설계하고,<br>제약된 환경에 모델을 올려 서빙하며,<br>개선이 맞는지 통제 실험과 수치로 확인합니다.</p>
-    <a class="cta" href="#about">더 알아보기 ↓</a>
-  </div>
+  </nav>
 </header>
 
-<section class="sec" id="about">
-  <div class="wrap">
-    <div class="sec-head"><h2>ABOUT ME</h2></div>
-    <div class="about">
-      <div><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><b>이름</b><span>임영기 (Younggi Lim)</span></div>
-      <div><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2M10 21v-4h4v4"/></svg><b>소속</b><span>㈜피씨엔 R&amp;S본부<br>AI 개발자 (사원)</span></div>
-      <div><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><b>경력</b><span>2024.11 ~ 현재<br>정부 R&amp;D, 공공 AI 사업</span></div>
-      <div><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg><b>주력 분야</b><span>LLM 검색과 에이전트, 학습, 서빙 최적화, 평가 설계</span></div>
-      <div><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><b>연락</b><span>010-3795-1488<br><a href="mailto:younggi1105@gmail.com">younggi1105@gmail.com</a></span></div>
-      <div><svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><b>링크</b><span><a href="https://github.com/wndaasa" target="_blank" rel="noopener">GitHub</a>, <a href="https://huggingface.co/Imsbee" target="_blank" rel="noopener">Hugging Face</a></span></div>
+<main>
+  <section class="wrap hero">
+    <h1>LLM 서비스를 개발하고 검증하는<br>AI 엔지니어 임영기입니다.</h1>
+    <p>공공데이터 검색과 MCP 서버를 만들고, 제약된 환경에 모델을 올려 서빙하며, 개선이 맞는지 통제 실험과 수치로 확인합니다.</p>
+    <div class="actions">
+      <a class="btn" href="mailto:younggi1105@gmail.com">younggi1105@gmail.com</a>
+      <a class="btn" href="https://github.com/wndaasa" target="_blank" rel="noopener">GitHub</a>
+      <a class="btn" href="https://huggingface.co/Imsbee" target="_blank" rel="noopener">Hugging Face</a>
     </div>
+  </section>
+
+  <section class="band alt" id="projects" aria-labelledby="projects-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="projects-title">경력 프로젝트</h2>
+        <span>㈜피씨엔 R&amp;S본부, 2024.11 ~ 현재</span>
+      </div>
+      <div class="works">
+
+        <article class="work">
+          <p class="when">2026.09 ~ 현재</p>
+          <div class="head">
+            <h3>원윈도우 AI 검색 시스템 고도화</h3>
+            <p class="summary">탭을 먼저 골라야 하고 후속 질문을 처리하지 못하던 공공데이터 검색과 챗봇을 재구축</p>
+          </div>
+          <dl class="figures">
+            <div><dt>시험셋 99문항 hit@1</dt><dd>56개 → 82개</dd></div>
+            <div><dt>검색 결과 수신 평균, 현행 시스템 대비</dt><dd>13.6초 → 5.2초</dd></div>
+            <div><dt>키워드 검색 도구, MView 조회로 전환</dt><dd>3.3초 → 0.7초</dd></div>
+          </dl>
+          <div class="body">
+            <ul class="points">
+              <li>키워드 검색과 벡터 검색을 RRF로 결합하고 LLM으로 재순위</li>
+              <li>튜닝셋 최고점인 가중합 벡터를 시험셋 결과로 제외하고 두 셋 모두 안정적인 구성 채택</li>
+              <li>자사 MCP 게이트웨이를 인수해 OAuth 인가 서버와 외부 기관 MCP 연결 추가</li>
+              <li>출력의 한자 혼입을 logits processor로 막는 대신 투기적 디코딩의 속도 향상 포기</li>
+            </ul>
+            <p class="stack">Python, FastAPI, PostgreSQL, pgvector, vLLM, k3s, MCP</p>
+            <a class="link more" href="projects/onewindow.html">자세히 보기 →</a>
+          </div>
+        </article>
+
+        <article class="work">
+          <p class="when">2026.05 ~ 현재</p>
+          <div class="head">
+            <h3>AI 협업 문서 플랫폼</h3>
+            <p class="summary">외부 SaaS를 쓸 수 없는 사내 자료를 대상으로 공동 편집, RAG 기반 답변, 회의록 요약을 제공하는 플랫폼을 전담 개발</p>
+          </div>
+          <dl class="figures">
+            <div><dt>영어 문서 요약 질문의 번역된 인용</dt><dd>24.4% → 0%</dd></div>
+            <div><dt>같은 질문에서 원문과 일치하는 인용</dt><dd>64.4% → 88.9%</dd></div>
+            <div><dt>임베딩 초당 처리 청크, 배치 처리로 전환</dt><dd>10.8개 → 37개</dd></div>
+          </dl>
+          <div class="body">
+            <ul class="points">
+              <li>NPU 벤더가 지원하지 않는 EXAONE 4.5 33B를 모델 모듈을 직접 작성해 포팅</li>
+              <li>컴파일러 제약으로 양자화 대신 8칩 텐서 병렬과 bf16으로 32K 컨텍스트 유지</li>
+              <li>400토큰이 넘는 입력에서 답변이 무너지는 원인인 rope_theta 누락을 찾아 보정</li>
+            </ul>
+            <p class="stack">React, Node.js, PostgreSQL, pgvector, Tiptap, Yjs, vLLM, Rebellions NPU</p>
+            <a class="link more" href="projects/npu.html">자세히 보기 →</a>
+          </div>
+        </article>
+
+        <article class="work">
+          <p class="when">2025.10 ~ 2026.01</p>
+          <div class="head">
+            <h3>문화비 소득공제 검색 챗봇</h3>
+            <p class="summary">GPU가 없고 외부 LLM API를 쓸 수 없는 서버에서 LLM 없이 동작하는 챗봇 백엔드를 단독 개발</p>
+          </div>
+          <dl class="figures">
+            <div><dt>문화비 소득공제 사이트에서 운영 중</dt><dd>대국민 서비스</dd></div>
+          </dl>
+          <div class="body">
+            <ul class="points">
+              <li>Elasticsearch에서 키워드 검색과 bge-m3 벡터 검색을 RRF로 결합하고 답변 템플릿으로 응답 생성</li>
+              <li>FAQ와 공지사항 원문에서 태그를 제거해 색인하고 임베딩은 CPU에서 생성</li>
+            </ul>
+            <p class="stack">Python, Elasticsearch, bge-m3</p>
+            <a class="link more" href="projects/culture.html">자세히 보기 →</a>
+          </div>
+        </article>
+
+        <article class="work">
+          <p class="when">2025.07 ~ 2025.12</p>
+          <div class="head">
+            <h3>아동, 청소년, 청년 조사 데이터 개방체계 구축</h3>
+            <p class="summary">조사 6종의 원시 데이터를 원천 DB와 개방 DB에 적재하는 ETL을 단독 개발</p>
+          </div>
+          <dl class="figures">
+            <div><dt>적재 시간, insert를 COPY로 전환</dt><dd>30분 → 10분</dd></div>
+            <div><dt>사업 종료 뒤 비정상 판정된 오픈API 정상화</dt><dd>7건 전건</dd></div>
+          </dl>
+          <div class="body">
+            <ul class="points">
+              <li>공공데이터포털 API 전환 점검에서 비정상 판정된 원인을 구간별 호출로 좁혀 웹방화벽의 헤더 차단임을 당일 확인</li>
+              <li>NIA의 정상화 모범 사례 기관에 포함 (<a class="link" href="https://zdnet.co.kr/view/?no=20260622222111" target="_blank" rel="noopener">관련 기사</a>)</li>
+            </ul>
+            <p class="stack">Apache Hop, PostgreSQL, Python</p>
+            <a class="link more" href="projects/nypi.html">자세히 보기 →</a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="more" aria-labelledby="more-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="more-title">그 외 프로젝트</h2>
+        <span>오픈소스, 연구, 사내 실험</span>
+      </div>
+      <ul class="rows">
+        <li>
+          <div class="when">2026.05 ~ 2026.10<small>오픈소스</small></div>
+          <div>newbie<span class="links"><a class="link" href="https://github.com/wndaasa/newbie-harness" target="_blank" rel="noopener">GitHub</a></span>
+            <p class="desc">여러 LLM 프로바이더를 지원해 로컬 모델만으로도 동작하는 코딩 에이전트 하네스. 사내 스터디 3인 개발 중 커밋의 약 87% 작성</p></div>
+        </li>
+        <li>
+          <div class="when">2026.07 ~ 2026.08<small>연구, 1저자</small></div>
+          <div>에이전트 기반 반복 검색<span class="links"><a class="link" href="projects/research.html">자세히</a></span>
+            <p class="desc">도구를 호출하며 다시 검색하는 에이전트와 단일 RAG를 같은 검색기와 LLM으로 비교, 멀티홉 QA 3종 평균 EM 0.444 → 0.572</p></div>
+        </li>
+        <li>
+          <div class="when">2026.07 ~ 2026.08<small>사내 실험</small></div>
+          <div>32B 서빙 최적화<span class="links"><a class="link" href="projects/serving32b.html">자세히</a></span>
+            <p class="desc">투기 디코딩과 vLLM 패치로 32B 단일 사용자 생성 속도 65 → 156 tok/s</p></div>
+        </li>
+        <li>
+          <div class="when">2026.06 ~ 2026.07<small>오픈소스</small></div>
+          <div>ko-en-translator<span class="links"><a class="link" href="projects/translator.html">자세히</a><a class="link" href="https://github.com/wndaasa/ko-en-translator" target="_blank" rel="noopener">GitHub</a><a class="link" href="https://huggingface.co/Imsbee/ko-en-translator" target="_blank" rel="noopener">Hugging Face</a></span>
+            <p class="desc">PyTorch로 트랜스포머와 minGRU 번역 모델을 구현해 같은 파라미터 수로 비교, 학술 도메인 파인튜닝으로 BLEU 7.36 → 44.10</p></div>
+        </li>
+        <li>
+          <div class="when">2026.08<small>연구, 3저자</small></div>
+          <div>생성 모델 저작권 탐지<span class="links"><a class="link" href="projects/copyright.html">자세히</a></span>
+            <p class="desc">블랙박스 이미지 생성 모델의 암기 신호를 구조가 다른 대리 모델에서 탐지, AUC 0.848 (통제군 0.522)</p></div>
+        </li>
+        <li>
+          <div class="when">2024.11 ~ 2025.08<small>연구, 1저자</small></div>
+          <div>VPE-Ko<span class="links"><a class="link" href="projects/vpeko.html">자세히</a></span>
+            <p class="desc">한국어 대화로 영상 생성 모델용 영어 프롬프트를 완성하는 챗봇, 합성 데이터 24,769건으로 LoRA 학습해 G-Eval 3.6 → 4.9</p></div>
+        </li>
+        <li>
+          <div class="when">2025.07 ~ 2025.12<small>공공 사업</small></div>
+          <div>NIA 초거대 AI, 비주얼 4K 영상 및 3D 에셋
+            <p class="desc">FVD 점수 계산 코드로 영상 생성 모델 성능 검증, text-to-3D 모델 파인튜닝</p></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="band alt" id="papers" aria-labelledby="papers-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="papers-title">논문</h2>
+        <span>1저자 2편, 3저자 3편</span>
+      </div>
+      <ul class="rows">
+        <li>
+          <div class="when">2026<small>1저자</small></div>
+          <div>멀티홉 질의응답을 위한 에이전트 기반 반복 검색
+            <p class="desc">한국인터넷정보학회 추계학술발표대회, 발표 완료</p></div>
+        </li>
+        <li>
+          <div class="when">2025<small>1저자</small></div>
+          <div>한국어 기반 Text-to-Video 프롬프트 엔지니어링 시스템 연구: CogVideoX를 중점으로
+            <p class="desc">제6회 한국 인공지능 학술대회, 발표 완료</p></div>
+        </li>
+        <li>
+          <div class="when">2026<small>3저자</small></div>
+          <div>K-만화, 웹툰 생성 이미지의 저작권 침해 의심 탐지를 위한 캐릭터 크롭 효과 검증 비교 파이프라인
+            <p class="desc">한국인터넷정보학회 추계학술발표대회, 발표 완료</p></div>
+        </li>
+        <li>
+          <div class="when">2026<small>3저자</small></div>
+          <div>KoPESV-SD: A Self-Diagnosing Korean-based Prompt Engineering System for Video Generation Model with a Complementary Dual Safety Net
+            <p class="desc">Journal of Internet Computing and Services, 게재 확정</p></div>
+        </li>
+        <li>
+          <div class="when">2025<small>3저자</small></div>
+          <div>A Study on Korean-based Prompt Engineering System for Video Generation Model: Focusing on CogVideoX
+            <p class="desc">ICONI 2025, 발표 완료</p></div>
+        </li>
+      </ul>
+      <p class="note">학회 논문집이 온라인에 공개되지 않아 검색되지 않습니다. 원문은 요청 시 제공합니다.</p>
+    </div>
+  </section>
+
+  <section class="band" id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="about-title">정보</h2>
+      </div>
+      <dl class="about">
+        <div><dt>소속</dt><dd>㈜피씨엔 R&amp;S본부 AI 개발자, 2024.11 ~ 현재</dd></div>
+        <div><dt>기술</dt><dd>Python, JavaScript, PostgreSQL, vLLM, MCP</dd></div>
+        <div><dt>학력</dt><dd>고려사이버대학교 AI·데이터과학부 재학, 유한대학교 컴퓨터소프트웨어공학과 졸업</dd></div>
+        <div><dt>연락</dt><dd>010-3795-1488, <a class="link" href="mailto:younggi1105@gmail.com">younggi1105@gmail.com</a></dd></div>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="band alt" style="padding: 0">
+  <div class="wrap footer">
+    <span>© 2026 임영기</span>
+    <span><a href="https://github.com/wndaasa" target="_blank" rel="noopener">GitHub</a>&nbsp;&nbsp;&nbsp;<a href="https://huggingface.co/Imsbee" target="_blank" rel="noopener">Hugging Face</a></span>
   </div>
-</section>
-
-<section class="sec" id="projects">
-  <div class="wrap">
-    <div class="sec-head"><h2>PROJECTS</h2></div>
-    <div class="projects">
-
-      <article class="card">
-        <div class="stages"><span class="on">데이터</span><span>학습</span><span class="on">서빙</span><span class="on">평가</span></div>
-        <h3>원윈도우 AI 검색 시스템 고도화</h3>
-        <p class="meta">2026.09 ~ 현재</p>
-        <div class="metric"><b>13.6초 → 5.2초</b><span>시험셋 99문항, 현행 검색 시스템 대비 검색 결과까지 평균</span></div>
-        <p class="summary">공공 데이터 약 13만 건을 대상으로 검색 및 멀티턴 챗봇 시스템을 구축하는 NIA 국가 데이터 인프라 사업</p>
-        <ul><li>LLM 검색어 확장, 키워드와 벡터 검색, LLM 재순위로 현행 검색 시스템을 대체</li><li>시험셋 99문항에서 AI 검색 hit@1 56개 → 82개</li><li>간헐적 500 에러를 keep-alive 경쟁 조건으로 재현하여 에러 원인 확정</li></ul>
-        <span class="fill"></span>
-        <div class="foot"><p class="role">검색 API, 품질 점검 API, LLM 서빙, MCP 연동, 평가 담당</p><p class="stack">MCP, PostgreSQL, pgvector, FastAPI, SSE, Docker, k3s, vLLM, httpx</p><div class="links"><a href="projects/onewindow.html">자세히 보기 →</a></div></div>
-      </article>
-
-      <article class="card">
-        <div class="stages"><span class="on">데이터</span><span>학습</span><span>서빙</span><span class="on">평가</span></div>
-        <h3>에이전트 기반 반복 검색 연구</h3>
-        <p class="meta">2026.07 ~ 08</p>
-        <div class="metric"><b>EM 0.444 → 0.572</b><span>단일 RAG 대비 멀티홉 QA 3종 평균, 같은 검색기와 LLM으로 통제한 비교</span></div>
-        <p class="summary">도구를 호출하며 다시 검색하는 에이전트가 한 번 검색하는 RAG보다 어떤 질문에서 얼마나 나은지와 그 비용을 잰 1저자 논문 연구</p>
-        <ul><li>운영 중인 vLLM을 재시작하지 않고 클라이언트 파싱으로 도구 호출을 구현한 하네스</li><li>검색량을 맞춘 RAG-20 대조군으로 격차가 검색 단계에서 생김을 분리</li><li>왕복을 절반으로 줄인 개선판과 이력 압축 ablation</li></ul>
-        <span class="fill"></span>
-        <div class="foot"><p class="role">도구 호출 하네스, 하이브리드 검색기, 평가 설계 담당</p><p class="stack">vLLM, BM25, bge-m3, RRF, numpy</p><div class="links"><a href="projects/research.html">자세히 보기 →</a></div></div>
-      </article>
-
-      <article class="card">
-        <div class="stages"><span>데이터</span><span>학습</span><span class="on">서빙</span><span>평가</span></div>
-        <h3>newbie 데스크톱 에이전트 앱</h3>
-        <p class="meta">2026.05 ~ 10</p>
-        <div class="metric"><b>회상 6개 → 12개</b><span>8.4만 토큰 대화를 압축한 뒤 물은 사실 12개 중 맞힌 수, 압축 재설계 전후</span></div>
-        <p class="summary">파일을 읽고 고치고 명령을 실행하며 작업하는 Windows 데스크톱 에이전트 앱, 사내 스터디 3인 프로젝트</p>
-        <ul><li>작은 컨텍스트 창을 위한 이력 압축, 프롬프트 캐시를 깨지 않는 요청 구성, 로컬과 API 프로바이더 6종</li><li>진전이 없을 때만 멈추는 턴 종료, 보조 에이전트&nbsp;위임</li><li>허용 목록 밖 셸 명령을 LLM 분류기로 판정해 실행하는 자동 모드</li></ul>
-        <span class="fill"></span>
-        <div class="foot"><p class="role">컨텍스트 관리, 턴 종료 재설계, 권한과 자동 모드 분류기, 배포 담당</p><p class="stack">TypeScript, Electron, GitHub Actions</p><div class="links"><a href="https://github.com/wndaasa/newbie-harness" target="_blank" rel="noopener">GitHub</a></div></div>
-      </article>
-
-      <article class="card">
-        <div class="stages"><span>데이터</span><span>학습</span><span class="on">서빙</span><span class="on">평가</span></div>
-        <h3>NPU 온프레미스 LLM 추론 서비스</h3>
-        <p class="meta">2026.06 ~ 현재</p>
-        <div class="metric"><b>13.5초 → 2.35초</b><span>이미지 10장이 든 대화의 다음 턴 첫 토큰 지연, 비전 임베딩 캐시</span></div>
-        <p class="summary">벤더가 지원하지 않는 33B 모델을 NPU에 포팅해 상시 서비스로 운영</p>
-        <ul><li>EXAONE 4.5 33B 포팅, 원본과 출력이 달라진 토큰은 모두 bf16에서 1, 2위 후보 확률이 같은 자리</li><li>동시 4요청 합계 73.3 tok/s, 임베딩 처리량 3.4배</li><li>LSTM이 오류 없이 틀린 값을 내는 NPU 결함을 대조군으로 격리</li></ul>
-        <span class="fill"></span>
-        <div class="foot"><p class="role">LLM 포팅과 서빙, 이미지 입력 확장, 임베딩 서빙 최적화</p><p class="stack">optimum-rbln, rebel-compiler, vLLM, vllm-rbln, PyTorch</p><div class="links"><a href="projects/npu.html">자세히 보기 →</a></div></div>
-      </article>
-
-      <article class="card">
-        <div class="stages"><span>데이터</span><span>학습</span><span class="on">서빙</span><span class="on">평가</span></div>
-        <h3>AI 협업 문서 플랫폼</h3>
-        <p class="meta">2026.05 ~ 현재</p>
-        <div class="metric"><b>16.8ms → 0.5ms</b><span>코드 블록이 많은 문서의 키 입력당 지연</span></div>
-        <p class="summary">여러 사람이 실시간으로 함께 쓰는 문서 위에서 LLM이 문서를 읽고 제안하는 사내 협업 플랫폼</p>
-        <ul><li>Tiptap, Yjs 기반 실시간 협업 에디터의 블록 시스템, 버전 히스토리, 표 편집기 개발</li><li>댓글 @AI 블록 제안, 채팅 이미지 멀티모달, WhisperX 화자 분리 STT 회의록</li><li>httpOnly 쿠키와 리프레시 토큰 회전으로 인증 개편, OWASP LLM Top 10 기준 보안 하드닝</li></ul>
-        <span class="fill"></span>
-        <div class="foot"><p class="role">프론트엔드, 백엔드, LLM 서빙 연동 담당</p><p class="stack">React, Tiptap, Yjs, Express, PostgreSQL, pgvector, vLLM</p><div class="links"><a href="projects/npu.html">LLM 서빙: NPU 추론 서비스 →</a></div></div>
-      </article>
-
-      <article class="card">
-        <div class="stages"><span>데이터</span><span>학습</span><span class="on">서빙</span><span class="on">평가</span></div>
-        <h3>32B 서빙 최적화</h3>
-        <p class="meta">2026.07 ~ 08</p>
-        <div class="metric"><b>65 → 156 tok/s</b><span>32B 단일 사용자 생성 속도, 코드 텍스트 생성 기준</span></div>
-        <p class="summary">32B 모델로 멀티턴 채팅 서비스를 만들며 응답 속도와 출력 안정성 개선</p>
-        <ul><li>투기 디코딩 적용, vLLM 소스 패치 2건 중 하나는 이후 업스트림에 같은 수정이 머지됨</li><li>bf16과 AWQ를 비교해 양자화 탓인 환각과 아닌 것을 분리</li></ul>
-        <span class="fill"></span>
-        <div class="foot"><p class="role">vLLM 서빙 설정과 패치, 채팅 앱 개발, 벤치마크와 분석</p><p class="stack">vLLM, AWQ, 투기 디코딩, Triton</p><div class="links"><a href="projects/serving32b.html">자세히 보기 →</a></div></div>
-      </article>
-
-      <article class="card">
-        <div class="stages"><span>데이터</span><span class="on">학습</span><span>서빙</span><span class="on">평가</span></div>
-        <h3>생성 모델 저작권 탐지 연구</h3>
-        <p class="meta">2026.08</p>
-        <div class="metric"><b>AUC 0.848</b><span>구조가 다른 대리 모델에서의 암기 신호 탐지, 통제군 0.522</span></div>
-        <p class="summary">블랙박스 이미지 생성 모델의 저작권 침해를 그 출력으로 학습한 대리 모델에서 탐지할 수 있는지 검증</p>
-        <ul><li>SD1.4, SD3.5 풀 파인튜닝, SD3.5 학습 코드는 45GB 안에 맞게 작성</li><li>AUC 0.983이 나온 앞선 실험의 교란을 통제군으로 밝히고 조건을 바꿔 재입증</li></ul>
-        <span class="fill"></span>
-        <div class="foot"><p class="role">실험 설계, 학습, 평가 수행</p><p class="stack">PyTorch, diffusers, accelerate</p><div class="links"><a href="projects/copyright.html">자세히 보기 →</a></div></div>
-      </article>
-
-      <article class="card">
-        <div class="stages"><span class="on">데이터</span><span class="on">학습</span><span>서빙</span><span class="on">평가</span></div>
-        <h3>VPE-Ko 한국어 영상 프롬프트 챗봇</h3>
-        <p class="meta">2024.11 ~ 2025.08</p>
-        <div class="metric"><b>G-Eval 3.6 → 4.9</b><span>자동 평가, 비전문가 10명 영상 만족도 2.1 → 4.6</span></div>
-        <p class="summary">한국어 대화로 영상 생성 모델(CogVideoX)용 영어 프롬프트를 완성해 주는 멀티턴 기반 챗봇 시스템</p>
-        <ul><li>GPT 두 개를 대화시켜 학습 쌍 24,769건 합성 데이터 구축</li><li>Qwen2 한국어 LoRA 학습, 1저자 논문 발표</li></ul>
-        <span class="fill"></span>
-        <div class="foot"><p class="role">합성 데이터 구축, LoRA 학습 담당</p><p class="stack">PyTorch, transformers, trl, peft</p><div class="links"><a href="projects/vpeko.html">자세히 보기 →</a></div></div>
-      </article>
-
-      <article class="card">
-        <div class="stages"><span class="on">데이터</span><span class="on">학습</span><span class="on">서빙</span><span class="on">평가</span></div>
-        <h3>ko-en-translator</h3>
-        <p class="meta">2026.06 ~ 07</p>
-        <div class="metric"><b>BLEU 44.10</b><span>학술 도메인 파인튜닝 후 (전 7.36)</span></div>
-        <p class="summary">트랜스포머를 직접 구현한 한영 번역 소형 모델</p>
-        <ul><li>어텐션을 minGRU 선형 순환으로 바꿔 긴 입력에서 메모리 약 2.5배 절감</li></ul>
-        <span class="fill"></span>
-        <div class="foot"><p class="role">구현, 학습, 평가, 서빙 수행</p><p class="stack">PyTorch, minGRU</p><div class="links"><a href="projects/translator.html">자세히 보기 →</a><a href="https://github.com/wndaasa/ko-en-translator" target="_blank" rel="noopener">GitHub</a><a href="https://huggingface.co/Imsbee/ko-en-translator" target="_blank" rel="noopener">Hugging Face</a></div></div>
-      </article>
-
-    </div>
-
-    <div class="more">
-      <h3>그 외 프로젝트</h3>
-      <div class="papers">
-        <div class="paper"><div class="k">2025.07 ~ 12<small>공공데이터 개방</small></div><div><p class="t">한국청소년정책연구원 아동, 청소년, 청년 조사 데이터 개방체계 구축</p><ul class="v"><li>NIA 중앙형 오픈API 전환 점검에서 보유 오픈API 전건 정상화, 모범 정상화 사례로 소개 (<a href="https://zdnet.co.kr/view/?no=20260622222111" target="_blank" rel="noopener">관련 기사</a>)</li><li>Apache Hop ETL로 원시 데이터 → 원천 DB → 개방 DB 적재 자동화, 적재 시간 30분 → 10분 이내</li><li>설문 검색용 PoC 챗봇 개발</li></ul><p class="stack">Apache Hop, PostgreSQL, Python, Docker</p></div></div>
-        <div class="paper"><div class="k">2025.11 ~ 2026.02<small>문화비 소득공제</small></div><div><p class="t">문화비 소득공제 시스템 고도화, 검색 챗봇</p><ul class="v"><li>문화비 DB와 연계한 검색 챗봇의 검색과 DB 연계 담당, FastAPI로 API 제공</li><li>BM25 키워드 검색과 유사도 검색을 결합한 하이브리드 검색으로 문화비 사이트에서 실서비스</li></ul><p class="stack">Python, FastAPI, BM25</p></div></div>
-        <div class="paper"><div class="k">2025.07 ~ 12<small>초거대 AI</small></div><div><p class="t">NIA 초거대 AI, 비주얼 4K 영상 및 3D 에셋</p><ul class="v"><li>FVD 점수 계산 코드를 작성해 영상 생성 모델 성능 검증</li><li>text-to-3D 모델 파인튜닝과 가이드 문서 작성</li></ul><p class="stack">Python, PyTorch</p></div></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="sec grey" id="papers">
-  <div class="wrap">
-    <div class="sec-head"><h2>PAPERS</h2></div>
-    <div class="papers">
-      <div class="paper"><div class="k">1저자<small>2026</small></div><div><p class="t">멀티홉 질의응답을 위한 에이전트 기반 반복 검색</p><p class="v">한국인터넷정보학회 추계학술발표대회. NPU에 올린 33B 모델로 실험, 평균 EM 0.572(단일 RAG 대비 +12.8%p)</p></div></div>
-      <div class="paper"><div class="k">1저자<small>2025</small></div><div><p class="t">한국어 기반 Text-to-Video 프롬프트 엔지니어링 시스템 연구: CogVideoX를 중점으로</p><p class="v">제6회 한국 인공지능 학술대회. VPE-Ko</p></div></div>
-      <div class="paper"><div class="k">저널, 3저자<small>2026</small></div><div><p class="t">KoPESV-SD: A Self-Diagnosing Korean-based Prompt Engineering System for Video Generation Model with a Complementary Dual Safety Net</p><p class="v">Journal of Internet Computing and Services. 생성 전 경고 파트 담당</p></div></div>
-      <div class="paper"><div class="k">국제학술대회, 3저자<small>2025</small></div><div><p class="t">A Study on Korean-based Prompt Engineering System for Video Generation Model: Focusing on CogVideoX</p><p class="v">ICONI 2025</p></div></div>
-    </div>
-    <p class="note">학회 논문집이 온라인에 공개되지 않아 검색되지 않습니다. 원문은 요청 시 제공합니다.</p>
-  </div>
-</section>
-
-<section class="sec" id="skills">
-  <div class="wrap">
-    <div class="sec-head"><h2>SKILLS</h2><p>LLM을 만드는 네 단계와 단계마다 쓰는 도구</p></div>
-    <div class="flow">
-      <div class="step">
-        <div class="no"><b>01</b><h3>데이터</h3></div>
-        <p>학습 데이터 생성과 평가셋 설계</p>
-        <div class="tools"><span class="key">합성 데이터 생성</span><span>평가셋 설계</span><span>블라인드 판정</span><span>데이터 통계 점검</span></div>
-        <p class="where">VPE-Ko, 원윈도우, 반복 검색 연구</p>
-      </div>
-      <div class="step">
-        <div class="no"><b>02</b><h3>학습</h3></div>
-        <p>LoRA와 풀 파인튜닝</p>
-        <div class="tools"><span class="key">PyTorch</span><span class="key">LoRA</span><span>transformers</span><span>trl</span><span>peft</span><span>diffusers</span><span>accelerate</span></div>
-        <p class="where">VPE-Ko, 저작권 탐지, ko-en-translator</p>
-      </div>
-      <div class="step">
-        <div class="no"><b>03</b><h3>서빙</h3></div>
-        <p>NPU 등 제약된 환경의 서빙과 속도 최적화</p>
-        <div class="tools"><span class="key">vLLM</span><span class="key">AWQ</span><span>투기 디코딩</span><span>Rebellions NPU</span><span>k3s</span><span>Docker</span><span>FastAPI</span><span>pgvector</span><span>MCP</span></div>
-        <p class="where">NPU 추론, 32B 서빙, 원윈도우</p>
-      </div>
-      <div class="step">
-        <div class="no"><b>04</b><h3>평가</h3></div>
-        <p>통제군과 신뢰구간으로 개선 검증</p>
-        <div class="tools"><span class="key">통제군 설계</span><span>Bootstrap CI</span><span>순열검정</span><span>G-Eval</span><span>hit@k, nDCG, MRR</span></div>
-        <p class="where">저작권 탐지, 원윈도우, 반복 검색 연구, VPE-Ko</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer>© 2026 임영기</footer>
-<script src="js/main.js"></script>
+</footer>
+<script src="js/main.js" defer></script>
+<script src="js/palette-switch.js" defer></script>
 </body>
 </html>

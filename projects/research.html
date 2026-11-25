@@ -5,9 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="도구를 호출하며 다시 검색하는 에이전트와 한 번 검색하는 RAG를 같은 검색기와 LLM으로 통제해 비교한 멀티홉 질의응답 연구">
 <title>에이전트 기반 반복 검색 연구 | 임영기</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<script>
+  // 첫 화면 전에 저장된 테마와 시안 강조색을 적용해 깜빡임을 막는다. 기본은 밝은 배경
+  (function () { var r = document.documentElement, t = null, p = null
+    try { t = localStorage.getItem('pf.theme'); p = localStorage.getItem('pf.palette') } catch (e) {}
+    r.dataset.theme = t || 'light'
+    if (p) r.dataset.palette = p })()
+</script>
+<link rel="stylesheet" href="../fonts/fonts.css">
 <link rel="stylesheet" href="../css/base.css">
 <link rel="stylesheet" href="../css/detail.css">
 </head>
@@ -21,7 +26,6 @@
 
 <div class="wrap">
   <header>
-    <div class="stages"><span class="on">데이터</span><span>학습</span><span>서빙</span><span class="on">평가</span></div>
     <h1>에이전트 기반 반복 검색 연구</h1>
     <p class="lead">도구를 호출하며 다시 검색하는 에이전트가 한 번 검색하는 RAG보다 어떤 질문에서 얼마나 나은지와 그 비용을, 같은 검색기와 LLM으로 통제해 쟀습니다. 한국인터넷정보학회 추계학술발표대회 1저자 논문입니다.</p>
     <dl class="facts">
@@ -104,19 +108,19 @@
       <p>세 데이터셋 평균으로 EM은 0.444에서 <mark>0.572</mark>, 정답 포함률은 0.594에서 0.789, gold 근거 재현율은 0.737에서 0.935로 올랐습니다.</p>
       <figure>
         <svg viewBox="0 0 720 300" role="img" aria-label="단일 RAG와 에이전트 비교: EM 0.444 대 0.572, 정답 포함률 0.594 대 0.789, gold 근거 재현율 0.737 대 0.935">
-          <line x1="60" y1="210" x2="700" y2="210" stroke="#161616"/>
-          <g stroke="#d4d0de" stroke-dasharray="3 3"><line x1="60" y1="120" x2="700" y2="120"/><line x1="60" y1="30" x2="700" y2="30"/></g>
-          <g font-size="11.5" fill="#666666" text-anchor="end"><text x="52" y="214">0</text><text x="52" y="124">0.5</text><text x="52" y="34">1.0</text></g>
-          <rect x="120" y="130.1" width="50" height="79.9" fill="#c9c6d2"/><rect x="178" y="107" width="50" height="103" fill="#6a3fbf"/>
-          <rect x="330" y="103.1" width="50" height="106.9" fill="#c9c6d2"/><rect x="388" y="68" width="50" height="142" fill="#6a3fbf"/>
-          <rect x="540" y="77.3" width="50" height="132.7" fill="#c9c6d2"/><rect x="598" y="41.7" width="50" height="168.3" fill="#6a3fbf"/>
-          <g font-size="12.5" font-weight="700" text-anchor="middle" fill="#161616">
-            <text x="145" y="124">0.444</text><text x="203" y="101" fill="#6a3fbf">0.572</text>
-            <text x="355" y="97">0.594</text><text x="413" y="62" fill="#6a3fbf">0.789</text>
-            <text x="565" y="71">0.737</text><text x="623" y="36" fill="#6a3fbf">0.935</text>
+          <line x1="60" y1="210" x2="700" y2="210" stroke="var(--text)"/>
+          <g stroke="var(--border)" stroke-dasharray="3 3"><line x1="60" y1="120" x2="700" y2="120"/><line x1="60" y1="30" x2="700" y2="30"/></g>
+          <g font-size="11.5" fill="var(--muted)" text-anchor="end"><text x="52" y="214">0</text><text x="52" y="124">0.5</text><text x="52" y="34">1.0</text></g>
+          <rect x="120" y="130.1" width="50" height="79.9" fill="var(--fig-muted)"/><rect x="178" y="107" width="50" height="103" fill="var(--accent)"/>
+          <rect x="330" y="103.1" width="50" height="106.9" fill="var(--fig-muted)"/><rect x="388" y="68" width="50" height="142" fill="var(--accent)"/>
+          <rect x="540" y="77.3" width="50" height="132.7" fill="var(--fig-muted)"/><rect x="598" y="41.7" width="50" height="168.3" fill="var(--accent)"/>
+          <g font-size="12.5" font-weight="700" text-anchor="middle" fill="var(--text)">
+            <text x="145" y="124">0.444</text><text x="203" y="101" fill="var(--accent)">0.572</text>
+            <text x="355" y="97">0.594</text><text x="413" y="62" fill="var(--accent)">0.789</text>
+            <text x="565" y="71">0.737</text><text x="623" y="36" fill="var(--accent)">0.935</text>
           </g>
-          <g font-size="13" text-anchor="middle" fill="#161616"><text x="174" y="232">EM</text><text x="384" y="232">정답 포함률</text><text x="594" y="232">gold 근거 재현율</text></g>
-          <g font-size="12.5" fill="#161616"><rect x="250" y="262" width="14" height="14" fill="#c9c6d2"/><text x="270" y="274">단일 RAG</text><rect x="380" y="262" width="14" height="14" fill="#6a3fbf"/><text x="400" y="274">에이전트</text></g>
+          <g font-size="13" text-anchor="middle" fill="var(--text)"><text x="174" y="232">EM</text><text x="384" y="232">정답 포함률</text><text x="594" y="232">gold 근거 재현율</text></g>
+          <g font-size="12.5" fill="var(--text)"><rect x="250" y="262" width="14" height="14" fill="var(--fig-muted)"/><text x="270" y="274">단일 RAG</text><rect x="380" y="262" width="14" height="14" fill="var(--accent)"/><text x="400" y="274">에이전트</text></g>
         </svg>
       </figure>
     </div>
@@ -182,5 +186,7 @@
 
 <footer><a href="../index.html#projects">← 포트폴리오로 돌아가기</a></footer>
 <script src="../js/detail.js"></script>
+<script src="../js/main.js" defer></script>
+<script src="../js/palette-switch.js" defer></script>
 </body>
 </html>
