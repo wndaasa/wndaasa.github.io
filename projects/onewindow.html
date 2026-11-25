@@ -3,11 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="공공데이터 원윈도우 검색 API와 카탈로그 품질 자동 점검 API 구축">
+<meta name="description" content="공공데이터 원윈도우의 검색 API, 카탈로그 품질 자동 점검 API, MCP 게이트웨이 개발">
 <title>원윈도우 AI 검색 시스템 고도화 | 임영기</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<script>
+  // 첫 화면 전에 저장된 테마와 시안 강조색을 적용해 깜빡임을 막는다. 기본은 밝은 배경
+  (function () { var r = document.documentElement, t = null, p = null
+    try { t = localStorage.getItem('pf.theme'); p = localStorage.getItem('pf.palette') } catch (e) {}
+    r.dataset.theme = t || 'light'
+    if (p) r.dataset.palette = p })()
+</script>
+<link rel="stylesheet" href="../fonts/fonts.css">
 <link rel="stylesheet" href="../css/base.css">
 <link rel="stylesheet" href="../css/detail.css">
 </head>
@@ -15,18 +20,17 @@
 <nav class="nav"><div class="wrap"><a href="../index.html#projects">← 포트폴리오로</a><b>임영기</b></div></nav>
 
 <aside class="minimap" aria-label="목차">
-  <div class="bars"><a href="#ch1" aria-label="검색 API 구축"></a><a href="#ch2" aria-label="카탈로그 품질 자동 점검 API 구축"></a><a href="#ch3" aria-label="트러블슈팅"></a></div>
-  <div class="panel"><a href="#ch1">검색 API 구축</a><a href="#ch2">카탈로그 품질 자동 점검 API 구축</a><a href="#ch3">트러블슈팅</a></div>
+  <div class="bars"><a href="#ch1" aria-label="검색 API 구축"></a><a href="#ch2" aria-label="카탈로그 품질 자동 점검 API 구축"></a><a href="#ch3" aria-label="MCP 게이트웨이"></a><a href="#ch4" aria-label="트러블슈팅"></a></div>
+  <div class="panel"><a href="#ch1">검색 API 구축</a><a href="#ch2">카탈로그 품질 자동 점검 API 구축</a><a href="#ch3">MCP 게이트웨이</a><a href="#ch4">트러블슈팅</a></div>
 </aside>
 
 <div class="wrap">
   <header>
-    <div class="stages"><span class="on">데이터</span><span>학습</span><span class="on">서빙</span><span class="on">평가</span></div>
     <h1>원윈도우 AI 검색 시스템 고도화</h1>
-    <p class="lead">공공 데이터 약 13만 건을 대상으로 검색 및 멀티턴 챗봇 시스템을 구축하는 NIA 국가 데이터 인프라 사업</p>
+    <p class="lead">탭을 먼저 골라야 하고 후속 질문을 처리하지 못하던 공공데이터 검색과 챗봇을 다시 만드는 NIA 국가 데이터 인프라 사업</p>
     <dl class="facts">
       <dt>기간</dt><dd>2026.09 ~ 현재</dd>
-      <dt>역할</dt><dd>검색 API, 품질 점검 API, LLM 서빙, MCP 연동, 평가</dd>
+      <dt>역할</dt><dd>검색 API, 품질 점검 API, LLM 서빙, MCP 연동과 게이트웨이, 평가</dd>
       <dt>기술</dt>
       <dd><span class="chips"><span>MCP</span><span>PostgreSQL</span><span>pgvector</span><span>FastAPI</span><span>SSE</span><span>Docker</span><span>k3s</span><span>vLLM</span><span>httpx</span></span></dd>
     </dl>
@@ -57,15 +61,22 @@
           <li><a href="#ch2-4">2-4. 점검 회차와 수정값 반영</a></li>
         </ol>
       </li>
-      <li><a href="#ch3">3. 트러블슈팅</a>
+      <li><a href="#ch3">3. MCP 게이트웨이</a>
         <ol>
-          <li><a href="#ch3-1">3-1. MCP 게이트웨이 429로 키워드 검색 누락</a></li>
-          <li><a href="#ch3-2">3-2. keep-alive 경쟁 조건으로 인한 간헐적 500 에러</a></li>
-          <li><a href="#ch3-3">3-3. 구조화 출력 JSON 잘림</a></li>
-          <li><a href="#ch3-4">3-4. 벡터 동기화 지연</a></li>
-          <li><a href="#ch3-5">3-5. LLM 추출값이 페이지 원문과 다름</a></li>
-          <li><a href="#ch3-6">3-6. 개발용 Qwen의 한자, 가나 혼입</a></li>
-          <li><a href="#ch3-7">3-7. 개발용 Qwen의 프리픽스 캐시 미스</a></li>
+          <li><a href="#ch3-1">3-1. 원윈도우 MCP 서버</a></li>
+          <li><a href="#ch3-2">3-2. 인증과 외부 기관 연결</a></li>
+          <li><a href="#ch3-3">3-3. 키워드 검색 도구의 MView 전환</a></li>
+        </ol>
+      </li>
+      <li><a href="#ch4">4. 트러블슈팅</a>
+        <ol>
+          <li><a href="#ch4-1">4-1. MCP 게이트웨이 429로 키워드 검색 누락</a></li>
+          <li><a href="#ch4-2">4-2. keep-alive 경쟁 조건으로 인한 간헐적 500 에러</a></li>
+          <li><a href="#ch4-3">4-3. 구조화 출력 JSON 잘림</a></li>
+          <li><a href="#ch4-4">4-4. 벡터 동기화 지연</a></li>
+          <li><a href="#ch4-5">4-5. LLM 추출값이 페이지 원문과 다름</a></li>
+          <li><a href="#ch4-6">4-6. 개발용 Qwen의 한자, 가나 혼입</a></li>
+          <li><a href="#ch4-7">4-7. 개발용 Qwen의 프리픽스 캐시 미스</a></li>
         </ol>
       </li>
     </ol>
@@ -76,23 +87,23 @@
     <p>현행 검색 시스템을 EXAONE, bge-m3, pgvector, MCP 구성으로 대체했습니다.<br>요청은 아래 순서로 처리됩니다.</p>
     <figure>
       <svg viewBox="0 44 760 206" role="img" aria-label="검색 파이프라인: 질의, 의도 라우터, LLM 검색어 확장, 키워드 검색과 벡터 검색 병렬, 가중 RRF 결합, LLM 재순위, 결과와 요약 스트리밍">
-        <defs><marker id="a1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#161616"/></marker></defs>
+        <defs><marker id="a1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="var(--text)"/></marker></defs>
         <g font-size="13" text-anchor="middle">
-          <rect x="10" y="120" width="90" height="56" rx="10" fill="#ffffff" stroke="#161616"/><text x="55" y="152" font-weight="700" fill="#161616">질의</text>
-          <rect x="130" y="102" width="120" height="92" rx="10" fill="#e3d9fb" stroke="#6a3fbf"/><text x="190" y="133" font-weight="700" fill="#161616">의도 라우터 (4분류)</text><text x="190" y="155" font-size="11" fill="#444444">검색, 상세,</text><text x="190" y="171" font-size="11" fill="#444444">API, 잡담</text>
-          <rect x="280" y="120" width="110" height="56" rx="10" fill="#e3d9fb" stroke="#6a3fbf"/><text x="335" y="144" font-weight="700" fill="#161616">LLM 검색어</text><text x="335" y="162" fill="#161616">확장</text>
-          <rect x="420" y="60" width="130" height="56" rx="10" fill="#ffffff" stroke="#161616"/><text x="485" y="84" font-weight="700" fill="#161616">키워드 검색</text><text x="485" y="102" font-size="11.5" fill="#444444">MCP</text>
-          <rect x="420" y="180" width="130" height="56" rx="10" fill="#ffffff" stroke="#161616"/><text x="485" y="204" font-weight="700" fill="#161616">벡터 검색</text><text x="485" y="222" font-size="11.5" fill="#444444">bge-m3 + pgvector</text>
-          <rect x="580" y="120" width="80" height="56" rx="10" fill="#ffffff" stroke="#161616"/><text x="620" y="144" font-weight="700" fill="#161616">가중</text><text x="620" y="162" fill="#161616">RRF</text>
-          <rect x="680" y="110" width="70" height="76" rx="10" fill="#e3d9fb" stroke="#6a3fbf"/><text x="715" y="143" font-weight="700" fill="#161616">LLM</text><text x="715" y="161" font-weight="700" fill="#161616">재순위</text>
+          <rect x="10" y="120" width="90" height="56" rx="10" fill="var(--surface)" stroke="var(--text)"/><text x="55" y="152" font-weight="700" fill="var(--text)">질의</text>
+          <rect x="130" y="102" width="120" height="92" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="190" y="133" font-weight="700" fill="var(--text)">의도 라우터 (4분류)</text><text x="190" y="155" font-size="11" fill="var(--muted)">검색, 상세,</text><text x="190" y="171" font-size="11" fill="var(--muted)">API, 잡담</text>
+          <rect x="280" y="120" width="110" height="56" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="335" y="144" font-weight="700" fill="var(--text)">LLM 검색어</text><text x="335" y="162" fill="var(--text)">확장</text>
+          <rect x="420" y="60" width="130" height="56" rx="10" fill="var(--surface)" stroke="var(--text)"/><text x="485" y="84" font-weight="700" fill="var(--text)">키워드 검색</text><text x="485" y="102" font-size="11.5" fill="var(--muted)">MCP</text>
+          <rect x="420" y="180" width="130" height="56" rx="10" fill="var(--surface)" stroke="var(--text)"/><text x="485" y="204" font-weight="700" fill="var(--text)">벡터 검색</text><text x="485" y="222" font-size="11.5" fill="var(--muted)">bge-m3 + pgvector</text>
+          <rect x="580" y="120" width="80" height="56" rx="10" fill="var(--surface)" stroke="var(--text)"/><text x="620" y="144" font-weight="700" fill="var(--text)">가중</text><text x="620" y="162" fill="var(--text)">RRF</text>
+          <rect x="680" y="110" width="70" height="76" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="715" y="143" font-weight="700" fill="var(--text)">LLM</text><text x="715" y="161" font-weight="700" fill="var(--text)">재순위</text>
         </g>
-        <g stroke="#161616" stroke-width="1.5" fill="none" marker-end="url(#a1)">
+        <g stroke="var(--text)" stroke-width="1.5" fill="none" marker-end="url(#a1)">
           <path d="M100 148 H126"/><path d="M250 148 H276"/>
           <path d="M390 140 L416 92"/><path d="M390 156 L416 204"/>
           <path d="M550 88 L576 136"/><path d="M550 208 L576 160"/>
           <path d="M660 148 H676"/>
         </g>
-        <g font-size="12" fill="#666666">
+        <g font-size="12" fill="var(--muted)">
           <text x="715" y="214" text-anchor="middle">결과와 AI 요약</text>
           <text x="715" y="230" text-anchor="middle">SSE 스트리밍</text>
         </g>
@@ -116,27 +127,29 @@
       <p>키워드 검색은 자사 MCP 솔루션에 올라간 카탈로그 MCP 서버의 search_catalog_ranked 도구로 수행합니다. 키워드를 넣으면 제목, 키워드, 설명 순으로 가중치를 둔 관련도 순서로 상품을 최대 20건 돌려줍니다.</p>
       <p>MCP 클라이언트는 SDK 없이 httpx로 작성했습니다. Streamable HTTP로 initialize, tools/list, tools/call을 처리하고, 게이트웨이 재시작으로 세션이 사라지면 세션을 새로 받아 다시 호출합니다.</p>
       <p>키워드마다 MCP를 한 번씩 병렬로 호출하고, 같은 키워드의 결과는 10분 동안 캐시합니다.</p>
+      <p>DB를 직접 조회하던 키워드 검색을 MCP 경유로 바꾸면서 자사 솔루션을 쓰는 구조가 됐지만, 목록을 받기까지의 시간은 1.4초에서 3.7초로 늘었습니다. 11월에는 이 도구가 읽는 대상을 바꿔 호출 시간을 줄였고, 내용은 <a href="#ch3-3">3-3</a>에 있습니다.</p>
       <p>외부 기관의 MCP 서버(도구 45개)도 챗봇에 연동했습니다. 질의가 이 기관의 조회가 필요한지는 검색어 확장 단계에서 함께 판정하며, 해당 주제 질의 8개를 모두 맞혔고 데이터셋 질의 136개를 잘못 넘긴 경우는 없었습니다.</p>
     </div>
 
     <div class="sub" id="ch1-4">
       <h3><small>1-4</small>벡터 검색 (pgvector)</h3>
-      <p>약 13만 건의 데이터를 bge-m3로 임베딩해 PostgreSQL pgvector(HNSW)에 적재했습니다. 질의 원문과 재작성 질의마다 상위 20건을 받습니다.</p>
+      <p>개발 DB 기준 약 13만 5천 건의 카탈로그를 bge-m3로 임베딩해 PostgreSQL pgvector(HNSW)에 적재했습니다. 질의 원문과 재작성 질의마다 상위 20건을 받습니다.</p>
       <p>기존 벡터는 제목, 분류, 키워드, 설명을 이은 텍스트 하나를 HTML 태그가 섞인 채로 임베딩한 것이었고, 2,048토큰을 넘는 부분은 잘렸습니다. 이를 대신할 구성으로 정제한 다섯 필드를 하나로 이은 벡터, 다섯 필드 벡터의 가중합, 제목과 설명 두 벡터의 합성을 비교했습니다. 다섯 필드 가중합은 0.1 간격으로 합이 1인 1,001개 조합을, 두 벡터 합성은 0.05 간격의 비율을 탐색했습니다.</p>
-      <p>튜닝셋 100문항으로 고르고 시험셋 99문항으로 확인하니, 다섯 필드 가중합은 튜닝셋에서만 앞서고 시험셋에서는 이은 벡터와 동률이라 제외했고, 두 셋 모두에서 좋은 제목, 설명 0.5:0.5 합성을 택했습니다. MRR@20은 기존 벡터 대비 튜닝셋 0.830에서 <mark>0.850</mark>, 시험셋 0.736에서 <mark>0.754</mark>로 올랐습니다. 청킹은 토큰 분포와 순위 변화를 분석한 결과, 효과가 미미하다고 판단하여 적용하지 않았습니다.</p>
-      <p>무의미한 입력에는 빈 결과를 돌려주도록 임계값을 두었고, 무의미 질의 60개와 정상 질의 199개에서 임계값별 오판 수를 비교해 0.64로 정했습니다.</p>
+      <p>튜닝셋 100문항으로 고르고 시험셋 99문항으로 확인했습니다. 다섯 필드 가중합은 튜닝셋에서 MRR 0.866으로 가장 높았지만, 시험셋에서는 문항별로 개선 13, 악화 13으로 갈렸고 최고점 근처의 가중치 조합이 1,001개 중 3개뿐이라 제외했습니다. 두 셋 모두에서 안정적인 제목, 설명 0.5:0.5 합성을 택했습니다. MRR@20은 기존 벡터 대비 튜닝셋 0.830에서 <mark>0.850</mark>, 시험셋 0.736에서 <mark>0.754</mark>로 올랐습니다. 다만 파이프라인 전체로 보면 첫 결과 정답 수는 이전 구성과 같습니다.</p>
+      <p>설명을 나눠 임베딩하는 청킹도 시험했습니다. 긴 설명 속 문장을 그대로 찾는 경우에는 MRR이 0.331에서 0.498로 올랐지만, 실제 질문 형태의 평가셋에서는 순위가 바뀐 10문항이 전부 나빠져 적용하지 않았습니다.</p>
+      <p>키워드가 하나도 적중하지 않고 벡터 검색의 최고 유사도가 기준에 못 미치면 빈 결과를 돌려줍니다. 기준을 0.56에서 0.64로 올려 무의미한 입력 60개 중 결과가 나가는 것을 42개에서 <mark>7개</mark>로 줄였고, 대신 정상 질의 199개 중 2개가 차단됩니다.</p>
     </div>
 
     <div class="sub" id="ch1-5">
       <h3><small>1-5</small>RRF 결합과 LLM 재순위</h3>
-      <p>키워드 검색과 벡터 검색 결과 목록을 가중 RRF(k=60)로 합칩니다. 벡터 검색은 질의 원문 결과에 2.0, 재작성 질의 결과에 1.0 가중치를 주고, 목록마다 상위 결과 일부는 반드시 후보에 넣습니다. RRF 상위 40건을 LLM이 한 번에 보고 순위를 다시 매깁니다.</p>
+      <p>키워드 검색과 벡터 검색 결과 목록을 가중 RRF(k=60)로 합칩니다. 벡터 검색은 질의 원문 결과에 2.0, 재작성 질의 결과에 1.0 가중치를 주고, 목록마다 상위 결과 일부는 반드시 후보에 넣습니다. RRF 상위 40건을 목록으로 먼저 돌려주고, LLM은 이 40건을 한 번에 보고 3건 이하를 골라 순위를 다시 매깁니다.</p>
     </div>
 
     <div class="sub" id="ch1-6">
       <h3><small>1-6</small>응답 스트리밍과 멀티턴</h3>
-      <p>검색 결과와 AI 요약은 SSE로 스트리밍합니다. SSE 스트림이 시작된 뒤에는 HTTP 상태 코드를 바꿀 수 없으므로, 생성 중 실패는 오류 이벤트로 보내고 클라이언트가 연결을 끊은 경우와 구분해 기록합니다.</p>
+      <p>목록은 JSON으로 먼저 응답하고, 화면이 이어서 요청하면 재순위 결과와 AI 요약을 SSE로 스트리밍합니다. SSE 스트림이 시작된 뒤에는 HTTP 상태 코드를 바꿀 수 없으므로, 생성 중 실패는 오류 이벤트로 보내고 클라이언트가 연결을 끊은 경우와 구분해 기록합니다.</p>
       <p>멀티턴에서는 직전 질의를 함께 보고 후속 질의를 해석합니다. "미세먼지 측정 데이터 찾아줘" 다음의 "무료인 것만 다시 보여줘"처럼 조건을 더하는 질의는 LLM이 조건을 해석하고, MCP가 돌려준 상품을 카탈로그 DB 속성으로 걸러 냅니다.</p>
-      <p>대화형 답변의 첫 글자까지는 시험셋 99문항 평균으로 현행 20.5초, 고도화 5.0초입니다.</p>
+      <p>챗봇이 요청에 없는 조건을 필터로 걸어 결과가 0건이 되는 문항이 있어, 요청에 적힌 조건만 필터로 쓰도록 고쳤습니다. 시험셋 99문항에서 첫 결과가 정답인 문항이 68개에서 <mark>82개</mark>로, 0건 문항이 19개에서 7개로 바뀌었고, 첫 토큰까지는 5.0초에서 6.0초로 늘었습니다. 현행 챗봇은 첫 결과 정답 56개, 첫 토큰 20.5초입니다.</p>
       <p>OWASP LLM Top 10 (2026) 기준으로 입력과 외부 자료 정제, 프롬프트 안 자료 경계 태그, 도구 인자 검증, API 키 인증, 개인정보 로그 마스킹을 반영했습니다.</p>
     </div>
 
@@ -157,19 +170,20 @@
 
     <div class="sub" id="ch1-9">
       <h3><small>1-9</small>검색 품질 평가</h3>
-      <p>hit@1, hit@3, F1@3, nDCG@3, 처리 시간으로 채점 스크립트를 만들고, 시험셋 99문항으로 현행 검색 시스템과 비교했습니다. AI 검색 hit@1은 56개에서 <mark>82개</mark>로 올랐고, 목록을 받기까지의 평균은 현행 13.6초, 고도화 3.7초이며 재순위 결과까지 포함하면&nbsp;5.2초입니다.</p>
+      <p>hit@1, hit@3, F1@3, nDCG@3, 처리 시간으로 채점 스크립트를 만들고, 시험셋 99문항으로 현행 검색 시스템과 비교했습니다. 재순위 결과 3건 기준으로 hit@1은 56개에서 <mark>82개</mark>로, hit@3은 64개에서 90개로 올랐습니다. 결과를 받기까지의 평균은 현행 13.6초이고, 고도화는 목록 3.7초, 재순위 결과까지 5.2초입니다. 3.7초에 먼저 도착하는 목록만 보면 hit@1이 48개로 현행보다 낮아, 정확도는 재순위 결과를 기준으로 삼았습니다.</p>
+      <p>시험셋은 새로 만들었습니다. 앞서 쓰던 100문항은 튜닝에 썼고 프롬프트 예시에 문항 힌트가 들어 있었기 때문입니다. 문항 작성과 정답 판정에는 GPT를 썼고, 판정은 두 시스템의 후보를 한데 모아 순서를 섞고 출처와 순위를 가린 상태로 했습니다.</p>
       <figure>
         <svg viewBox="0 0 720 236" role="img" aria-label="시험셋 99문항 비교: hit@1 현행 56 대 고도화 82, 목록 수신 평균 현행 13.6초 대 고도화 3.7초, 재순위 포함 5.2초">
-          <g font-size="12.5" font-weight="700" fill="#161616"><text x="20" y="24">hit@1 (99문항)</text><text x="20" y="134">목록 수신 평균 (초)</text></g>
-          <g font-size="13" fill="#161616" text-anchor="end"><text x="130" y="52">현행</text><text x="130" y="86">고도화</text><text x="130" y="162">현행</text><text x="130" y="196">고도화</text></g>
-          <rect x="140" y="36" width="294" height="22" rx="2" fill="#c9c6d2"/>
-          <rect x="140" y="70" width="431" height="22" rx="2" fill="#6a3fbf"/>
-          <rect x="140" y="146" width="505" height="22" rx="2" fill="#c9c6d2"/>
-          <rect x="140" y="180" width="137" height="22" rx="2" fill="#6a3fbf"/>
-          <rect x="277" y="180" width="56" height="22" rx="2" fill="#c9b8f5"/>
-          <g font-size="12.5" font-weight="700" fill="#161616">
-            <text x="442" y="52">56</text><text x="579" y="86" fill="#6a3fbf">82</text>
-            <text x="653" y="162">13.6초</text><text x="341" y="196" fill="#6a3fbf">3.7초, 재순위 포함 5.2초</text>
+          <g font-size="12.5" font-weight="700" fill="var(--text)"><text x="20" y="24">hit@1 (99문항)</text><text x="20" y="134">목록 수신 평균 (초)</text></g>
+          <g font-size="13" fill="var(--text)" text-anchor="end"><text x="130" y="52">현행</text><text x="130" y="86">고도화</text><text x="130" y="162">현행</text><text x="130" y="196">고도화</text></g>
+          <rect x="140" y="36" width="294" height="22" rx="2" fill="var(--fig-muted)"/>
+          <rect x="140" y="70" width="431" height="22" rx="2" fill="var(--accent)"/>
+          <rect x="140" y="146" width="505" height="22" rx="2" fill="var(--fig-muted)"/>
+          <rect x="140" y="180" width="137" height="22" rx="2" fill="var(--accent)"/>
+          <rect x="277" y="180" width="56" height="22" rx="2" fill="var(--accent-soft)"/>
+          <g font-size="12.5" font-weight="700" fill="var(--text)">
+            <text x="442" y="52">56</text><text x="579" y="86" fill="var(--accent)">82</text>
+            <text x="653" y="162">13.6초</text><text x="341" y="196" fill="var(--accent)">3.7초, 재순위 포함 5.2초</text>
           </g>
         </svg>
       </figure>
@@ -177,13 +191,13 @@
 
     <div class="sub" id="ch1-10">
       <h3><small>1-10</small>부하 측정</h3>
-      <p>동시 요청 수별로 검색 요청부터 답변 스트리밍이 끝날 때까지의 p95를 재서 동시 처리 상한을 정했습니다. 측정할 때는 vLLM 프리픽스 캐시 효과를 무작위 프롬프트로 제거하고, 같은 GPU를 쓰는 다른 작업에 오염된 표본은 분리해 부트스트랩 2,000회로 95% 신뢰구간을 냈습니다. 동시 4건에서 8건으로 늘리면 처리량은 초당 0.43건에서 0.54건으로 25% 느는 데 그치고 답변 완료 p95는 12.4초에서 23.2초로 구간이 겹치지 않게 늘어, 상한을 4로 정하고 세션별 요청 한도도&nbsp;두었습니다.</p>
+      <p>검색과 대화 3턴을 섞은 부하로 동시 요청 수별 p95를 쟀습니다. 같은 GPU를 쓰는 개발용 모델이 바쁜 구간의 표본은 제외했습니다. 동시 4건에서 목록 p95는 6.9초, 요약 완료 p95는 <mark>13.5초</mark>였고, 동시 8건에서는 9.8초와 22.5초였으며 오류는 없었습니다. 32B 모델이 한 인스턴스라 동시 8건에서 요약 완료가 22초대로 늘어나는 한계가 남아 있어, 동시 처리 상한과 세션별 요청 한도를 두었습니다.</p>
       <figure>
-        <svg viewBox="0 0 780 136" role="img" aria-label="동시 요청 수별 답변 완료 p95: 4건 12.4초 (95% 신뢰구간 11.6에서 12.9초), 8건 23.2초 (21.2에서 24.0초)">
-          <g font-size="13" fill="#161616" text-anchor="end"><text x="120" y="48">동시 4건</text><text x="120" y="98">동시 8건</text></g>
-          <rect x="130" y="32" width="248" height="24" rx="2" fill="#6a3fbf"/>
-          <rect x="130" y="82" width="464" height="24" rx="2" fill="#c9c6d2"/>
-          <g font-size="12.5" font-weight="700"><text x="386" y="49" fill="#6a3fbf">p95 12.4초 (11.6 ~ 12.9), 상한으로 채택</text><text x="602" y="99" fill="#161616">p95 23.2초 (21.2 ~ 24.0)</text></g>
+        <svg viewBox="0 0 780 136" role="img" aria-label="동시 요청 수별 요약 완료 p95: 4건 13.5초, 8건 22.5초">
+          <g font-size="13" fill="var(--text)" text-anchor="end"><text x="120" y="48">동시 4건</text><text x="120" y="98">동시 8건</text></g>
+          <rect x="130" y="32" width="270" height="24" rx="2" fill="var(--accent)"/>
+          <rect x="130" y="82" width="450" height="24" rx="2" fill="var(--fig-muted)"/>
+          <g font-size="12.5" font-weight="700"><text x="408" y="49" fill="var(--accent)">요약 완료 p95 13.5초</text><text x="588" y="99" fill="var(--text)">요약 완료 p95 22.5초</text></g>
         </svg>
       </figure>
     </div>
@@ -195,28 +209,28 @@
 
     <figure>
       <svg viewBox="0 0 1000 250" role="img" aria-label="품질 점검 흐름: 대상 상품, 랜딩 페이지 크롤링, 규칙 추출 또는 LLM 추출, DB 값 대조, LLM 이상값 판정, 관리자 검토">
-        <defs><marker id="q1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#161616"/></marker></defs>
-        <g font-size="15" font-weight="700" text-anchor="middle" fill="#161616">
-          <rect x="20" y="92" width="105" height="70" rx="10" fill="#ffffff" stroke="#161616"/><text x="72.5" y="122">대상 상품</text>
-          <rect x="160" y="92" width="120" height="70" rx="10" fill="#ffffff" stroke="#161616"/><text x="220" y="122">랜딩 페이지</text><text x="220" y="143">크롤링</text>
-          <rect x="335" y="22" width="135" height="62" rx="10" fill="#ffffff" stroke="#161616"/><text x="402.5" y="48">규칙 추출</text>
-          <rect x="335" y="170" width="135" height="62" rx="10" fill="#e3d9fb" stroke="#6a3fbf"/><text x="402.5" y="196">LLM 추출</text>
-          <rect x="525" y="87" width="140" height="80" rx="10" fill="#ffffff" stroke="#161616"/><text x="595" y="113">DB 값 대조</text>
-          <rect x="700" y="92" width="115" height="70" rx="10" fill="#e3d9fb" stroke="#6a3fbf"/><text x="757.5" y="122">LLM</text><text x="757.5" y="143">이상값 판정</text>
-          <rect x="850" y="92" width="125" height="70" rx="10" fill="#ffffff" stroke="#161616"/><text x="912.5" y="122">관리자 검토</text>
+        <defs><marker id="q1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="var(--text)"/></marker></defs>
+        <g font-size="15" font-weight="700" text-anchor="middle" fill="var(--text)">
+          <rect x="20" y="92" width="105" height="70" rx="10" fill="var(--surface)" stroke="var(--text)"/><text x="72.5" y="122">대상 상품</text>
+          <rect x="160" y="92" width="120" height="70" rx="10" fill="var(--surface)" stroke="var(--text)"/><text x="220" y="122">랜딩 페이지</text><text x="220" y="143">크롤링</text>
+          <rect x="335" y="22" width="135" height="62" rx="10" fill="var(--surface)" stroke="var(--text)"/><text x="402.5" y="48">규칙 추출</text>
+          <rect x="335" y="170" width="135" height="62" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="402.5" y="196">LLM 추출</text>
+          <rect x="525" y="87" width="140" height="80" rx="10" fill="var(--surface)" stroke="var(--text)"/><text x="595" y="113">DB 값 대조</text>
+          <rect x="700" y="92" width="115" height="70" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="757.5" y="122">LLM</text><text x="757.5" y="143">이상값 판정</text>
+          <rect x="850" y="92" width="125" height="70" rx="10" fill="var(--surface)" stroke="var(--text)"/><text x="912.5" y="122">관리자 검토</text>
         </g>
-        <g font-size="12.5" text-anchor="middle" fill="#444444">
+        <g font-size="12.5" text-anchor="middle" fill="var(--muted)">
           <text x="72.5" y="143">전량 또는 표본</text>
           <text x="402.5" y="68">HTML 마크업</text>
           <text x="402.5" y="216">EXAONE</text>
           <text x="595" y="134">결측, 페이지 오류,</text><text x="595" y="151">값 불일치</text>
           <text x="912.5" y="143">제안값 승인</text>
         </g>
-        <g font-size="12.5" text-anchor="middle" fill="#666666">
+        <g font-size="12.5" text-anchor="middle" fill="var(--muted)">
           <text x="220" y="185">접속 실패, 이동은</text><text x="220" y="202">페이지 오류로 기록</text>
           <text x="912.5" y="185">승인한 값만</text><text x="912.5" y="202">상품 DB에 반영</text>
         </g>
-        <g stroke="#161616" stroke-width="1.5" fill="none" marker-end="url(#q1)">
+        <g stroke="var(--text)" stroke-width="1.5" fill="none" marker-end="url(#q1)">
           <path d="M125 127 H156"/>
           <path d="M280 115 L331 62"/><path d="M280 139 L331 192"/>
           <path d="M470 62 L521 110"/><path d="M470 192 L521 144"/>
@@ -258,30 +272,51 @@
   </section>
 
   <section id="ch3">
-    <h2><small>03</small>트러블슈팅</h2>
+    <h2><small>03</small>MCP 게이트웨이</h2>
+    <p>챗봇의 키워드 검색과 외부 기관 조회는 자사 MCP 솔루션을 거칩니다. 11월에 이 솔루션을 팀이 넘겨받은 뒤 기능 추가와 운영 이관 준비를 맡았습니다.</p>
 
     <div class="sub" id="ch3-1">
-      <h3><small>3-1</small>MCP 게이트웨이 429로 키워드 검색 누락</h3>
-      <div class="psr">
-        <div><b>문제</b><p>부하 측정 중 동시 요청 4건에서 키워드 검색의 <mark>25.8%</mark>가 429로 빠졌습니다.</p></div>
-        <div><b>원인</b><p>MCP 게이트웨이는 서버별 동시 처리 한도 10건을 넘으면 기다리게 하지 않고 바로 거절합니다.</p></div>
-        <div><b>해결</b><p>프로세스 전체의 MCP 동시 호출을 8건으로 묶고, 한도 초과로 받은 429만 지수 백오프로 최대 3번 재시도하게 했습니다. 그래도 실패한 키워드만 빈 결과로 두고 검색은 계속합니다.</p></div>
-        <div><b>결과</b><p>동시 2, 4, 8건 부하 측정에서 키워드 검색 실패는 0건이었습니다.</p></div>
-      </div>
+      <h3><small>3-1</small>원윈도우 MCP 서버</h3>
+      <p>GPT, Claude 같은 외부 에이전트에서도 원윈도우를 쓸 수 있게 해 달라는 요구에 맞춰, 도구 6개짜리 원윈도우 MCP 서버를 열었습니다.</p>
     </div>
 
     <div class="sub" id="ch3-2">
-      <h3><small>3-2</small>keep-alive 경쟁 조건으로 인한 간헐적 500 에러</h3>
-      <div class="psr">
-        <div><b>문제</b><p>부하 측정 중 임베딩 호출 1,275건 중 1건에서 500 에러가 났습니다.</p></div>
-        <div><b>원인</b><p>httpx 클라이언트와 vLLM 서버의 keep-alive가 둘 다 5초라, 서버가 먼저 닫은 연결을 클라이언트가 재사용했습니다. 연결을 4.996 ~ 4.999초 쉬게 했을 때만 16번 중 8번 재현돼 원인을 확정했습니다.</p></div>
-        <div><b>해결</b><p>클라이언트 keep-alive를 4초로 줄이고, 연결 오류는 1번 재시도하게 했습니다.</p></div>
-        <div><b>결과</b><p>같은 구간에서 44번 모두 성공했습니다.</p></div>
-      </div>
+      <h3><small>3-2</small>인증과 외부 기관 연결</h3>
+      <p>OAuth 인가 서버, 키 없이 쓰는 공개 서버와 호출 한도, 외부 기관 MCP 연결, 요청 로그를 추가하고 관리 콘솔 화면을 고쳤습니다.</p>
     </div>
 
     <div class="sub" id="ch3-3">
-      <h3><small>3-3</small>구조화 출력 JSON 잘림</h3>
+      <h3><small>3-3</small>키워드 검색 도구의 MView 전환</h3>
+      <p>카탈로그가 약 39만 건인 서버에서는 키워드 검색 도구 호출이 3초대였습니다. 상품당 한 행인 MView를 읽도록 SQL을 바꿔 <mark>3.3초에서 0.7초</mark>로 줄였습니다.</p>
+      <p>검색어 조합 132개 중 121개는 결과가 같고, 띄어쓰기가 든 검색어는 결과 건수가 달라집니다. 이 교체 뒤에는 검색 정확도를 다시 재지 못했습니다.</p>
+    </div>
+  </section>
+
+  <section id="ch4">
+    <h2><small>04</small>트러블슈팅</h2>
+
+    <div class="sub" id="ch4-1">
+      <h3><small>4-1</small>MCP 게이트웨이 429로 키워드 검색 누락</h3>
+      <div class="psr">
+        <div><b>문제</b><p>부하 측정 중 동시 요청 4건에서 키워드 검색 803건 중 207건(<mark>25.8%</mark>)이 429로 빠졌습니다.</p></div>
+        <div><b>원인</b><p>검색 한 번에 키워드 검색을 최대 7건 동시에 보내는데, MCP 게이트웨이는 서버별 동시 처리 한도 10건을 넘으면 기다리게 하지 않고 바로 거절합니다.</p></div>
+        <div><b>해결</b><p>프로세스 전체의 MCP 동시 호출을 8건으로 묶고, 한도 초과로 받은 429만 무작위 지연을 넣은 지수 백오프로 최대 3번 재시도하게 했습니다. 그래도 실패한 키워드만 빈 결과로 두고 검색은 계속합니다.</p></div>
+        <div><b>결과</b><p>동시 2, 4, 8건 부하 측정에서 키워드 검색 실패는 0건이었습니다. 빠지던 검색을 실제로 수행하게 되면서 동시 4건의 답변 완료 p95는 12.4초에서 13.7초로 늘었습니다.</p></div>
+      </div>
+    </div>
+
+    <div class="sub" id="ch4-2">
+      <h3><small>4-2</small>keep-alive 경쟁 조건으로 인한 간헐적 500 에러</h3>
+      <div class="psr">
+        <div><b>문제</b><p>부하 측정 중 임베딩 호출 1,393건 중 1건에서 500 에러가 났습니다.</p></div>
+        <div><b>원인</b><p>httpx 클라이언트와 vLLM 서버의 keep-alive가 둘 다 5초라, 서버가 먼저 닫은 연결을 클라이언트가 재사용했습니다. 연결을 4.996 ~ 4.999초 쉬게 했을 때만 16번 중 8번 재현돼 원인을 확정했습니다.</p></div>
+        <div><b>해결</b><p>클라이언트 keep-alive를 4초로 줄이고, 연결 오류는 1번 재시도하게 했습니다.</p></div>
+        <div><b>결과</b><p>같은 구간에서 44번 모두 성공했고, 변경 뒤 부하 측정 597건에서도 오류가 없었습니다. 발생 빈도가 낮아 재발 여부를 확정하지는 못했습니다.</p></div>
+      </div>
+    </div>
+
+    <div class="sub" id="ch4-3">
+      <h3><small>4-3</small>구조화 출력 JSON 잘림</h3>
       <div class="psr">
         <div><b>문제</b><p>검색 대상 판단이 전부 none으로 나오고, 조건 해석 단계는 질의에 없는 필터 값을 지어냈습니다.</p></div>
         <div><b>원인</b><p>JSON 스키마의 키 5 ~ 9개를 전부 required로 강제하자, 모델이 쓰고 싶지 않은 키 앞에서 공백만 생성하다 max_tokens에 걸려 JSON이 잘렸습니다.</p></div>
@@ -289,8 +324,8 @@
       </div>
     </div>
 
-    <div class="sub" id="ch3-4">
-      <h3><small>3-4</small>벡터 동기화 지연</h3>
+    <div class="sub" id="ch4-4">
+      <h3><small>4-4</small>벡터 동기화 지연</h3>
       <div class="psr">
         <div><b>문제</b><p>카탈로그 변경을 벡터 DB에 반영하는 동기화 한 주기가 994초 걸렸습니다.</p></div>
         <div><b>원인</b><p>DB가 en_US.utf8 정렬 규칙이라 긴 한글 텍스트 컬럼의 ANALYZE가 느렸습니다. 문서 컬럼 423초, 설명 컬럼 240초였습니다.</p></div>
@@ -299,8 +334,8 @@
       </div>
     </div>
 
-    <div class="sub" id="ch3-5">
-      <h3><small>3-5</small>LLM 추출값이 페이지 원문과 다름</h3>
+    <div class="sub" id="ch4-5">
+      <h3><small>4-5</small>LLM 추출값이 페이지 원문과 다름</h3>
       <div class="psr">
         <div><b>문제</b><p>LLM 추출에서 확장자에 오픈API 출력 형식(XML, JSON)이 섞이고, 키워드의 띄어쓰기를 바꾸거나 잘린 키워드를 채워 넣었습니다. 같은 30페이지에서 규칙 추출과 확장자가 22건 중 9건만 일치했습니다.</p></div>
         <div><b>해결</b><p>프롬프트를 보강하고, 페이지 원문에 그대로 있는 값만 받도록 코드에서 검증했습니다. 확장자는 '확장자' 라벨 다음 줄의 값만 씁니다.</p></div>
@@ -308,8 +343,8 @@
       </div>
     </div>
 
-    <div class="sub" id="ch3-6">
-      <h3><small>3-6</small>개발용 Qwen의 한자, 가나 혼입</h3>
+    <div class="sub" id="ch4-6">
+      <h3><small>4-6</small>개발용 Qwen의 한자, 가나 혼입</h3>
       <div class="psr">
         <div><b>배경</b><p>외부로 보낼 수 없는 납품 소스를 다룰 때는 같은 GPU 서버에 올린 Qwen3.8-27B를 Claude Code의 모델로 붙여 개발했습니다. 서비스에는 쓰지 않는 개발 전용 모델입니다.</p></div>
         <div><b>문제</b><p>답변에 한자와 가나가 섞여 나왔고, 프롬프트 지시, presence_penalty, temperature 조정으로는 막히지 않았습니다.</p></div>
@@ -318,13 +353,13 @@
       </div>
     </div>
 
-    <div class="sub" id="ch3-7">
-      <h3><small>3-7</small>개발용 Qwen의 프리픽스 캐시 미스</h3>
+    <div class="sub" id="ch4-7">
+      <h3><small>4-7</small>개발용 Qwen의 프리픽스 캐시 미스</h3>
       <div class="psr">
         <div><b>문제</b><p>7일 동안 1,675건, 평균 6만 토큰 프롬프트에서 평균 첫 토큰 지연이 19.5초, 프리픽스 캐시 적중률이 31%였습니다.</p></div>
         <div><b>원인</b><p>Claude Code는 대화 중간에 system 메시지를 넣는데, vLLM의 Anthropic API 어댑터가 이를 맨 앞 system 프롬프트에 이어 붙였습니다. 이어 붙는 내용이 요청마다 달라 system 프롬프트 끝이 매번 바뀌고, 그 뒤 대화 전체가 캐시에서 빗나갔습니다.</p></div>
         <div><b>해결</b><p>중간 system 메시지를 같은 자리의 user 메시지로 바꾸는 ASGI 미들웨어를 서버 앞에 두었습니다.</p></div>
-        <div><b>결과</b><p>실사용 126건, 평균 6.6만 토큰에서 적중률 <mark>97.6%</mark>, 평균 첫 토큰 지연 0.83초가 됐습니다.</p></div>
+        <div><b>결과</b><p>실사용 약 2시간 126건, 평균 6.6만 토큰에서 적중률 <mark>97.6%</mark>, 평균 첫 토큰 지연 0.83초가 됐습니다. KV 캐시 확대를 함께 적용한 값입니다.</p></div>
       </div>
     </div>
   </section>
@@ -332,5 +367,7 @@
 
 <footer><a href="../index.html#projects">← 포트폴리오로 돌아가기</a></footer>
 <script src="../js/detail.js"></script>
+<script src="../js/main.js" defer></script>
+<script src="../js/palette-switch.js" defer></script>
 </body>
 </html>

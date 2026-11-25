@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="조사 6종 데이터를 개방 DB에 적재해 조회 사이트와 오픈API로 공개하는 사업의 ETL 개발">
+<title>아동, 청소년, 청년 조사 데이터 개방체계 구축 | 임영기</title>
+<script>
+  // 첫 화면 전에 저장된 테마와 시안 강조색을 적용해 깜빡임을 막는다. 기본은 밝은 배경
+  (function () { var r = document.documentElement, t = null, p = null
+    try { t = localStorage.getItem('pf.theme'); p = localStorage.getItem('pf.palette') } catch (e) {}
+    r.dataset.theme = t || 'light'
+    if (p) r.dataset.palette = p })()
+</script>
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/detail.css">
+</head>
+<body>
+<nav class="nav"><div class="wrap"><a href="../index.html#projects">← 포트폴리오로</a><b>임영기</b></div></nav>
+
+<div class="wrap">
+  <header>
+    <h1>아동, 청소년, 청년 조사 데이터 개방체계 구축</h1>
+    <p class="lead">조사 6종 데이터를 개방 DB에 적재해 조회 사이트와 오픈API 7건으로 공개하는 사업에서 ETL과 DB 쿼리를 혼자 맡았습니다.</p>
+    <dl class="facts">
+      <dt>기간</dt><dd>2025.07 ~ 2025.12</dd>
+      <dt>발주</dt><dd>한국청소년정책연구원</dd>
+      <dt>역할</dt><dd>ETL과 DB 쿼리</dd>
+      <dt>기술</dt>
+      <dd><span class="chips"><span>Python</span><span>PostgreSQL</span><span>MySQL</span><span>Apache Hop</span><span>Docker</span></span></dd>
+    </dl>
+  </header>
+
+  <section id="ch1">
+    <h2><small>01</small>설계와 구현</h2>
+    <figure>
+      <svg viewBox="0 0 760 200" role="img" aria-label="적재 흐름: 원시 CSV, 원천 DB, 개방 DB, 조회 사이트와 오픈API 7건">
+        <defs><marker id="n1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="var(--text)"/></marker></defs>
+        <g font-size="13" text-anchor="middle">
+          <rect x="10" y="72" width="110" height="56" rx="10" fill="var(--surface)" stroke="var(--text)"/><text x="65" y="105" font-weight="700" fill="var(--text)">원시 CSV</text>
+          <rect x="170" y="62" width="140" height="76" rx="10" fill="var(--surface)" stroke="var(--text)"/><text x="240" y="92" font-weight="700" fill="var(--text)">원천 DB</text><text x="240" y="112" font-size="11.5" fill="var(--muted)">바뀐 행 갱신, 새 행 추가</text>
+          <rect x="360" y="62" width="150" height="76" rx="10" fill="var(--accent-soft)" stroke="var(--accent)"/><text x="435" y="92" font-weight="700" fill="var(--text)">개방 DB</text><text x="435" y="112" font-size="11.5" fill="var(--muted)">파티셔닝, MView</text>
+          <rect x="570" y="20" width="180" height="56" rx="10" fill="var(--surface)" stroke="var(--text)"/><text x="660" y="53" font-weight="700" fill="var(--text)">조회 사이트</text>
+          <rect x="570" y="124" width="180" height="56" rx="10" fill="var(--surface)" stroke="var(--text)"/><text x="660" y="157" font-weight="700" fill="var(--text)">오픈API 7건</text>
+        </g>
+        <g stroke="var(--text)" stroke-width="1.5" fill="none" marker-end="url(#n1)">
+          <path d="M120 100 H166"/><path d="M310 100 H356"/>
+          <path d="M510 88 L566 52"/><path d="M510 112 L566 148"/>
+        </g>
+        <text x="260" y="168" font-size="12" text-anchor="middle" fill="var(--muted)">Apache Hop 워크플로, 파일을 올리면 자동 실행</text>
+      </svg>
+    </figure>
+
+    <div class="sub" id="ch1-1">
+      <h3><small>1-1</small>적재 워크플로</h3>
+      <p>Apache Hop으로 원시 데이터를 원천 DB에 넣고 다시 개방 DB로 옮기는 워크플로를 만들었습니다. 원시 CSV와 원천 DB를 비교해 바뀐 행은 갱신하고 새 행은 추가합니다.</p>
+      <p>적재는 수동으로 실행해야 했는데, 사용자가 파일을 올리면 Hop의 REST API로 워크플로를 실행해 바로 적재되도록 바꿨습니다.</p>
+    </div>
+
+    <div class="sub" id="ch1-2">
+      <h3><small>1-2</small>적재 속도</h3>
+      <p>insert를 psycopg2의 copy_from으로 바꿔 <mark>30분</mark> 걸리던 적재를 <mark>10분</mark> 안으로 줄였습니다.</p>
+    </div>
+
+    <div class="sub" id="ch1-3">
+      <h3><small>1-3</small>테이블 구성</h3>
+      <p>응답 테이블은 조사 종류별로 나누고 그 안에서 건수 단위로 다시 나누는 자동 파티셔닝을 적용했습니다.</p>
+      <p>조회 화면이 읽는 집계는 MView로 만들자고 제안해 적용했고, 적재가 끝나면 워크플로가 MView를 갱신합니다. 원천 DB 테이블은 PostgreSQL의 fdw로 개방 DB에서 foreign table로 썼습니다.</p>
+    </div>
+
+    <div class="sub" id="ch1-4">
+      <h3><small>1-4</small>그 외</h3>
+      <p>오픈API 제공 솔루션의 리소스 등록 화면에 파라미터 순서 이동과 선택 행 수정을 추가했습니다. 설문 문항을 유사도로 찾는 챗봇을 시연용으로 만들었습니다.</p>
+    </div>
+  </section>
+
+  <section id="ch2">
+    <h2><small>02</small>트러블슈팅</h2>
+
+    <div class="sub" id="ch2-1">
+      <h3><small>2-1</small>전환 점검에서 오픈API가 비정상으로 판정됨</h3>
+      <p>사업이 끝난 뒤인 2026년 6월의 일입니다. 담당자의 요청을 받은 당일에 원인을 찾았습니다.</p>
+      <div class="psr">
+        <div><b>문제</b><p>공공데이터포털의 중앙형 API 전환 점검에서 오픈API가 비정상으로 판정됐습니다. 일반 호출은 200인데 특정 요청 헤더가 붙으면 400이 났습니다.</p></div>
+        <div><b>확인</b><p>같은 솔루션을 쓰는 개발 서버, WAS 내부 호출, 웹 서버 직접 호출은 모두 정상이었고, 공개 도메인으로 들어올 때만 400이 났습니다. 웹 서버 접속 로그에는 해당 요청이 남지 않았습니다.</p></div>
+        <div><b>원인</b><p>웹 서버 앞단에서 차단된다고 판단해 재현 방법과 함께 확인을 요청했고, 웹방화벽의 헤더 차단이 원인이었습니다.</p></div>
+        <div><b>조치</b><p>보안 담당자가 예외 처리한 뒤 다시 호출해 빠진 주소와 오타를 찾아 오퍼레이션 7개 목록을 전달했고, 전체 주소에 적용됐습니다.</p></div>
+        <div><b>결과</b><p>다음 차수 점검에서 <mark>7건 전건</mark> 정상으로 판정됐습니다.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="ch3">
+    <h2><small>03</small>결과</h2>
+    <p>조사 6종 데이터가 조회 사이트와 공공데이터포털 오픈API로 공개돼 있습니다.</p>
+    <p>2026년 6월의 전환 점검에서는 NIA가 보낸 점검 결과의 정상화 모범 사례 기관에 포함됐고, ZDNet에 사례로 소개됐습니다. <a href="https://zdnet.co.kr/view/?no=20260622222111" target="_blank" rel="noopener">관련 기사</a></p>
+  </section>
+</div>
+
+<footer><a href="../index.html#projects">← 포트폴리오로 돌아가기</a></footer>
+<script src="../js/main.js" defer></script>
+<script src="../js/palette-switch.js" defer></script>
+</body>
+</html>
