@@ -6,11 +6,10 @@
 <meta name="description" content="조사 6종 데이터를 개방 DB에 적재해 조회 사이트와 오픈API로 공개하는 사업의 ETL 개발">
 <title>아동, 청소년, 청년 조사 데이터 개방체계 구축 | 임영기</title>
 <script>
-  // 첫 화면 전에 저장된 테마와 시안 강조색을 적용해 깜빡임을 막는다. 기본은 밝은 배경
-  (function () { var r = document.documentElement, t = null, p = null
-    try { t = localStorage.getItem('pf.theme'); p = localStorage.getItem('pf.palette') } catch (e) {}
-    r.dataset.theme = t || 'light'
-    if (p) r.dataset.palette = p })()
+  // 첫 화면 전에 저장된 테마를 적용해 깜빡임을 막는다. 기본은 밝은 배경
+  (function () { var r = document.documentElement, t = null
+    try { t = localStorage.getItem('pf.theme') } catch (e) {}
+    r.dataset.theme = t || 'light' })()
 </script>
 <link rel="stylesheet" href="../fonts/fonts.css">
 <link rel="stylesheet" href="../css/base.css">
@@ -100,6 +99,5 @@
 
 <footer><a href="../index.html#projects">← 포트폴리오로 돌아가기</a></footer>
 <script src="../js/main.js" defer></script>
-<script src="../js/palette-switch.js" defer></script>
 </body>
 </html>

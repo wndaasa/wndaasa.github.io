@@ -46,29 +46,6 @@
   --accent: #e4e2de; --accent-text: #121110;
 }
 
-/* 강조색 후보: 바탕은 그대로 두고 버튼과 링크 색만 바꾼다. 시안 비교가 끝나면 고른 하나만 남긴다 */
-:root[data-palette="terracotta"] { --accent: #9c4a2f; --accent-text: #ffffff; }
-:root[data-palette="terracotta"][data-theme="dark"] { --accent: #e09a80; --accent-text: #1a1a1a; }
-:root[data-palette="vermilion"] { --accent: #c4432b; --accent-text: #ffffff; }
-:root[data-palette="vermilion"][data-theme="dark"] { --accent: #f08a72; --accent-text: #1a1a1a; }
-:root[data-palette="mustard"] { --accent: #8f6a14; --accent-text: #ffffff; }
-:root[data-palette="mustard"][data-theme="dark"] { --accent: #e0b75a; --accent-text: #1a1a1a; }
-
-/* 시안 비교용 전환 버튼: 왼쪽 아래에 떠 있다. 오른쪽 아래는 맨 위로 버튼 자리 */
-.palette-switch {
-  position: fixed; left: 16px; bottom: 16px; z-index: 50;
-  display: flex; align-items: center; gap: 4px; padding: 6px 8px;
-  background: var(--surface); border: 1px solid var(--border); border-radius: 999px;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, .12);
-}
-.palette-switch button { border: 0; background: transparent; padding: 0; cursor: pointer; color: var(--muted); }
-.palette-switch .dot { width: 22px; height: 22px; border-radius: 50%; border: 2px solid transparent; display: grid; place-items: center; }
-.palette-switch .dot span { width: 12px; height: 12px; border-radius: 50%; }
-.palette-switch .dot[aria-pressed="true"] { border-color: var(--muted); }
-.palette-switch .sep { width: 1px; height: 14px; background: var(--border); margin: 0 4px; }
-.palette-switch .theme { width: 26px; height: 26px; display: grid; place-items: center; }
-.palette-switch .theme:hover { color: var(--text); }
-
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

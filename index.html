@@ -6,11 +6,10 @@
 <meta name="description" content="임영기 포트폴리오: LLM 검색, MCP 서버, 온프레미스 모델 서빙">
 <title>임영기 포트폴리오</title>
 <script>
-  // 첫 화면 전에 저장된 테마와 시안 강조색을 적용해 깜빡임을 막는다. 기본은 밝은 배경
-  (function () { var r = document.documentElement, t = null, p = null
-    try { t = localStorage.getItem('pf.theme'); p = localStorage.getItem('pf.palette') } catch (e) {}
-    r.dataset.theme = t || 'light'
-    if (p) r.dataset.palette = p })()
+  // 첫 화면 전에 저장된 테마를 적용해 깜빡임을 막는다. 기본은 밝은 배경
+  (function () { var r = document.documentElement, t = null
+    try { t = localStorage.getItem('pf.theme') } catch (e) {}
+    r.dataset.theme = t || 'light' })()
 </script>
 <link rel="stylesheet" href="fonts/fonts.css">
 <link rel="stylesheet" href="css/base.css">
@@ -53,7 +52,7 @@
           <div class="side">
             <p class="when">2026.09 ~ 현재</p>
             <dl class="figures">
-              <div><dt>시험셋 99문항 hit@1</dt><dd>56개 → 82개</dd></div>
+              <div><dt>오픈 예정</dt><dd>대국민 서비스</dd></div>
               <div><dt>검색 결과 수신 평균, 현행 시스템 대비</dt><dd>13.6초 → 5.2초</dd></div>
               <div><dt>키워드 검색 도구, MView 조회로 전환</dt><dd>3.3초 → 0.7초</dd></div>
             </dl>
@@ -250,6 +249,5 @@
   </div>
 </footer>
 <script src="js/main.js" defer></script>
-<script src="js/palette-switch.js" defer></script>
 </body>
 </html>
