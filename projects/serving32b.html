@@ -41,11 +41,10 @@
     <ol>
       <li><a href="#ch1">1. 생성 속도</a>
         <ol>
-          <li><a href="#ch1-1">1-1. transformers로는 9 tok/s</a></li>
-          <li><a href="#ch1-2">1-2. n-gram 투기 디코딩은 70 ~ 80 tok/s에서 멈춤</a></li>
-          <li><a href="#ch1-3">1-3. draft 모델이 n-gram보다 느림</a></li>
-          <li><a href="#ch1-4">1-4. 투기 토큰 수 k 선택</a></li>
-          <li><a href="#ch1-5">1-5. 프리픽스 캐시가 완전히 적중하면 엔진이 죽음</a></li>
+          <li><a href="#ch1-1">1-1. n-gram 투기 디코딩은 70 ~ 80 tok/s에서 멈춤</a></li>
+          <li><a href="#ch1-2">1-2. draft 모델이 n-gram보다 느림</a></li>
+          <li><a href="#ch1-3">1-3. 투기 토큰 수 k 선택</a></li>
+          <li><a href="#ch1-4">1-4. 프리픽스 캐시가 완전히 적중하면 엔진이 죽음</a></li>
         </ol>
       </li>
       <li><a href="#ch2">2. 출력 안정성</a>
@@ -61,7 +60,7 @@
 
   <section id="ch1">
     <h2><small>01</small>생성 속도</h2>
-    <p>EXAONE-4.0-32B-AWQ를 A100 80GB 한 장에 올려 단일 사용자 생성 속도를 단계별로 높였습니다.</p>
+    <p>EXAONE-4.0-32B-AWQ를 A100 80GB 한 장에 올려 단일 사용자 생성 속도를 단계별로 높였습니다. vLLM에서 AWQ 4비트 가중치를 awq_marlin 커널로 돌린 65 tok/s가 기준선입니다.</p>
     <figure>
       <svg viewBox="0 0 760 304" role="img" aria-label="단계별 단일 사용자 생성 속도: transformers 9, vLLM AWQ 65, n-gram 투기 디코딩 70에서 80, draft 패치 전 코드 55 일반 문장 29, draft 패치 후 코드 156에서 174 일반 문장 81">
         <g font-size="12.5" fill="var(--text)" text-anchor="end">
@@ -93,18 +92,13 @@
     </figure>
 
     <div class="sub" id="ch1-1">
-      <h3><small>1-1</small>transformers로는 9 tok/s</h3>
-      <p>transformers 기본 생성은 단일 사용자 기준 9 tok/s였습니다. vLLM으로 옮기고 AWQ 4비트 가중치를 awq_marlin 커널로 돌려 65 tok/s로 올렸습니다.</p>
-    </div>
-
-    <div class="sub" id="ch1-2">
-      <h3><small>1-2</small>n-gram 투기 디코딩은 70 ~ 80 tok/s에서 멈춤</h3>
+      <h3><small>1-1</small>n-gram 투기 디코딩은 70 ~ 80 tok/s에서 멈춤</h3>
       <p>n-gram 투기 디코딩은 70 ~ 80 tok/s에 그쳐, 토크나이저가 같은 EXAONE-4.0-1.2B를 draft 모델로 붙였습니다.</p>
       <p>EXAONE 4.0은 하이브리드 슬라이딩 윈도우 어텐션이라 vLLM의 draft 투기 디코딩을 지원하지 않았습니다. 슬라이딩 윈도우를 끄는 설정은 출력이 무너져, 하이브리드 KV 캐시 관리자를 비활성화하는 방식으로 우회했습니다.</p>
     </div>
 
-    <div class="sub" id="ch1-3">
-      <h3><small>1-3</small>draft 모델이 n-gram보다 느림</h3>
+    <div class="sub" id="ch1-2">
+      <h3><small>1-2</small>draft 모델이 n-gram보다 느림</h3>
       <div class="psr">
         <div><b>문제</b><p>draft 모델을 붙이자 코드 55, 문장 29 tok/s로 n-gram보다도 느려졌습니다.</p></div>
         <div><b>원인</b><p>vLLM의 CUDA 그래프 초기화 조건이 draft 모델을 고려하지 않아, draft 모델이 매 스텝 그래프 없이 eager 모드로 돌고 있었습니다.</p></div>
@@ -113,8 +107,8 @@
       </div>
     </div>
 
-    <div class="sub" id="ch1-4">
-      <h3><small>1-4</small>투기 토큰 수 k 선택</h3>
+    <div class="sub" id="ch1-3">
+      <h3><small>1-3</small>투기 토큰 수 k 선택</h3>
       <p>도구 호출, 검색 결과 종합, 코드 세 가지 작업으로 k를 3, 5, 7, 9로 바꿔 쟀습니다. k=9는 코드만 조금 빨라지고 나머지 두 작업은 떨어져 k=7을 골랐습니다. 실서비스 264턴에서 draft 토큰 수락률은 72.6 ~ 83.1%였습니다.</p>
       <figure>
         <svg viewBox="0 0 760 262" role="img" aria-label="투기 토큰 수 k별 생성 속도: 도구 호출 122 118 125 104, 검색 결과 종합 113 112 117 96, 코드 146 165 174 176">
@@ -131,8 +125,8 @@
       </figure>
     </div>
 
-    <div class="sub" id="ch1-5">
-      <h3><small>1-5</small>프리픽스 캐시가 완전히 적중하면 엔진이 죽음</h3>
+    <div class="sub" id="ch1-4">
+      <h3><small>1-4</small>프리픽스 캐시가 완전히 적중하면 엔진이 죽음</h3>
       <div class="psr">
         <div><b>문제</b><p>배치 1에서 프리픽스 캐시가 완전히 적중하면 vLLM 엔진 프로세스가 죽었습니다.</p></div>
         <div><b>원인</b><p>draft 모델의 Triton 커널이 target_toks_size 인자를 컴파일 상수로 특수화하고 있었습니다.</p></div>

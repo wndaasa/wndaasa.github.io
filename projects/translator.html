@@ -59,9 +59,8 @@
       </li>
       <li><a href="#ch4">4. 트러블슈팅</a>
         <ol>
-          <li><a href="#ch4-1">4-1. 학술 파인튜닝 후 일상 번역 능력을 잃음</a></li>
-          <li><a href="#ch4-2">4-2. 형태소 합성 인코더 가설 기각</a></li>
-          <li><a href="#ch4-3">4-3. val_loss는 낮은데 BLEU가 0.03</a></li>
+          <li><a href="#ch4-1">4-1. 형태소 합성 인코더 가설 기각</a></li>
+          <li><a href="#ch4-2">4-2. val_loss는 낮은데 BLEU가 0.03</a></li>
         </ol>
       </li>
     </ol>
@@ -144,16 +143,7 @@
     <h2><small>04</small>트러블슈팅</h2>
 
     <div class="sub" id="ch4-1">
-      <h3><small>4-1</small>학술 파인튜닝 후 일상 번역 능력을 잃음</h3>
-      <div class="psr">
-        <div><b>문제</b><p>학술 도메인으로 파인튜닝하자 일상 대화 번역 품질이 크게 떨어졌습니다.</p></div>
-        <div><b>원인</b><p>새 도메인 학습이 기존 능력을 덮어쓰는 catastrophic forgetting이었습니다.</p></div>
-        <div><b>해결</b><p>일반용과 학술용 두 모델을 함께 쓰는 구성을 택했습니다.</p></div>
-      </div>
-    </div>
-
-    <div class="sub" id="ch4-2">
-      <h3><small>4-2</small>형태소 합성 인코더 가설 기각</h3>
+      <h3><small>4-1</small>형태소 합성 인코더 가설 기각</h3>
       <div class="psr">
         <div><b>문제</b><p>형태소 합성 인코더는 11번의 평가 모두 기준 모델보다 열세였고, 학습 속도도 1,150에서 225 ex/s로 떨어졌습니다.</p></div>
         <div><b>원인</b><p>속도 저하는 ROCm 라이브러리가 가변 합성곱 배치마다 커널을 다시 탐색하기 때문이었습니다.</p></div>
@@ -161,8 +151,8 @@
       </div>
     </div>
 
-    <div class="sub" id="ch4-3">
-      <h3><small>4-3</small>val_loss는 낮은데 BLEU가 0.03</h3>
+    <div class="sub" id="ch4-2">
+      <h3><small>4-2</small>val_loss는 낮은데 BLEU가 0.03</h3>
       <div class="psr">
         <div><b>문제</b><p>문맥 학습 뒤 val_loss는 2.14였지만 BLEU는 0.03이었습니다.</p></div>
         <div><b>원인</b><p>문장용 디코딩이 첫 종료 토큰에서 멈춰, 문서의 첫 문장만 번역하고 끝났습니다.</p></div>
