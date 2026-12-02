@@ -33,7 +33,7 @@
       <dt>기술</dt>
       <dd><span class="chips"><span>PyTorch</span><span>BPE 토크나이저</span><span>Transformer</span><span>minGRU</span></span></dd>
     </dl>
-    <div class="metrics"><div><b>7.36 → 44.10</b><span>ko → en BLEU, 학술 도메인 파인튜닝</span></div><div><b>10.60GB</b><span>학습 최대 메모리, 같은 크기 트랜스포머는 16.26GB</span></div><div><b>35.46</b><span>문서 모드 BLEU, 268M 모델</span></div></div>
+    <div class="metrics"><div><b>44.10</b><span>학술 도메인 ko → en BLEU, 파인튜닝 후</span></div><div><b>10.60GB</b><span>학습 최대 메모리, 같은 크기 트랜스포머는 16.26GB</span></div><div><b>35.46</b><span>문서 모드 BLEU, 268M 모델</span></div></div>
   </header>
 
   <nav class="toc" aria-label="목차">
@@ -97,15 +97,16 @@
 
     <div class="sub" id="ch2-1">
       <h3><small>2-1</small>OPUS 학습과 학술 도메인 적응</h3>
-      <p>OPUS-100으로 학습한 뒤 학술 논문 데이터로 파인튜닝해, ko → en BLEU가 7.36에서 44.10으로 올랐습니다.</p>
+      <p>OPUS-100으로 학습한 기반 모델은 일반 도메인 검증셋에서 ko → en BLEU 7.36이었습니다. 이 모델을 학술 논문 데이터로 파인튜닝해 학술 도메인 검증셋에서 44.10을 얻었습니다.</p>
       <figure>
-      <svg viewBox="0 0 720 150" role="img" aria-label="ko에서 en BLEU 변화: OPUS-100 학습 후 7.36, 학술 논문 파인튜닝 후 44.10">
+      <svg viewBox="0 0 720 150" role="img" aria-label="ko에서 en BLEU: OPUS-100 학습 후 일반 도메인 검증셋 7.36, 학술 논문 파인튜닝 후 학술 도메인 검증셋 44.10">
         <g font-size="12.5" fill="var(--text)" text-anchor="end"><text x="210" y="44">초기 학습 직후</text><text x="210" y="84">OPUS-100 학습</text><text x="210" y="124" font-weight="700" fill="var(--accent)">학술 논문 파인튜닝</text></g>
         <rect x="220" y="30" width="4.05" height="20" rx="2" fill="var(--fig-muted)"/>
         <rect x="220" y="70" width="66.2" height="20" rx="2" fill="var(--fig-muted)"/>
         <rect x="220" y="110" width="396.9" height="20" rx="2" fill="var(--accent)"/>
         <g font-size="12" font-weight="700"><text x="232" y="44" fill="var(--text)">0.45</text><text x="294" y="84" fill="var(--text)">7.36</text><text x="625" y="124" fill="var(--accent)">44.10</text></g>
       </svg>
+      <figcaption>0.45와 7.36은 OPUS-100 일반 도메인 검증셋, 44.10은 학술 논문 검증셋에서 잰 값이라 평가셋이 다릅니다.</figcaption>
     </figure>
     </div>
 
